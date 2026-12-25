@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -215,7 +215,7 @@ button:disabled{
     line-height:1.9;
 }
 
-/* بخش پیام ها */
+/* بخش پیام‌ها */
 
 .messages{
     padding:10px 12px;
@@ -223,18 +223,13 @@ button:disabled{
     flex-direction:column;
     align-items:stretch;
     gap:8px;
-
     height:auto;
     min-height:0;
     max-height:380px;
-
     overflow-y:auto;
     overflow-x:hidden;
-
     background:#fffdf9;
 }
-
-/* اسکرول */
 
 .messages::-webkit-scrollbar{
     width:5px;
@@ -251,15 +246,10 @@ button:disabled{
     display:block;
     width:fit-content;
     max-width:85%;
-
     padding:7px 12px;
-
     border-radius:12px;
-
     font-size:13px;
-    line-height:1.7;
-
-    white-space:pre-wrap;
+    line-height:1.6;
     overflow-wrap:anywhere;
 }
 
@@ -275,16 +265,24 @@ button:disabled{
     border-bottom-right-radius:4px;
 }
 
+/* متن اصلی پیام */
+
+.bubble-text{
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    margin:0;
+    padding:0;
+}
+
 /* اطلاعات زیر پیام */
 
 .bubble small{
     display:block;
     color:var(--muted);
     font-size:10px;
-    line-height:1.5;
-
-    margin-top:2px;
-    padding-top:2px;
+    line-height:1.4;
+    margin-top:3px;
+    padding:0;
 }
 
 /* ارسال پیام */
@@ -696,16 +694,7 @@ async function refreshMessages() {
 
                 const isAdmin = message.sender === "admin";
 
-                return `
-                    <div class="bubble ${isAdmin ? "admin" : "mine"}">
-                        ${escapeHTML(message.message)}
-                        <small>
-                            ${isAdmin ? "پاسخ مدیریت" : "پیام شما"}
-                            ·
-                            ${formatDate(message.$createdAt)}
-                        </small>
-                    </div>
-                `;
+                return `<div class="bubble ${isAdmin ? "admin" : "mine"}"><div class="bubble-text">${escapeHTML(message.message)}</div><small>${isAdmin ? "پاسخ مدیریت" : "پیام شما"} · ${formatDate(message.$createdAt)}</small></div>`;
 
             }).join("");
 
@@ -904,4 +893,3 @@ $("changeButton").addEventListener("click", leaveConversation);
 
 </body>
 </html>
-```
