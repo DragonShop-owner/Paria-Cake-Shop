@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -23,22 +24,29 @@
     </nav>
 </header>
 
-<!-- Hero -->
+<!-- بنر اصلی -->
 <section class="hero" id="home">
     <div class="hero-content">
-        <span>طعم شیرین لحظه‌های خاص</span>
+        <span class="hero-eyebrow">پخت تازه، با عشق و سلیقه</span>
 
-        <h1>شیرینی لحظه‌هایت را به ما بسپار!</h1>
+        <h1>شیرینی لحظه‌هایت را<br>به ما بسپار!</h1>
 
         <p>
-            انواع کیک خانگی تازه با بهترین کیفیت
-            و طراحی دلخواه شما
+            کیک‌های خانگی خوش‌طعم و تازه،
+            برای زیباتر کردن جشن‌ها و لحظه‌های دوست‌داشتنی شما.
         </p>
 
         <a href="#cakes" class="main-btn">
             مشاهده کیک‌ها
+            <span class="btn-arrow" aria-hidden="true">←</span>
         </a>
+
+        <div class="hero-note">
+            <span class="hero-note-icon" aria-hidden="true">✦</span>
+            <span>تهیه‌شده با عشق برای لحظه‌های شیرین شما</span>
+        </div>
     </div>
+    <div class="hero-decoration" aria-hidden="true">✧</div>
 </section>
 
 <!-- Cakes -->
@@ -50,7 +58,6 @@
         خوشمزه، تازه و آماده برای لحظه‌های خاص شما
     </p>
 
-    <!-- کیک‌ها از Appwrite دریافت می‌شوند -->
     <div class="product-grid" id="productGrid">
         <p class="products-loading" id="cakesStatus">
             در حال دریافت کیک‌ها...
@@ -80,6 +87,11 @@
 
         <div class="contact-buttons">
 
+            <!-- سفارش آنلاین و گفت‌وگو -->
+            <a href="order.html" class="main-btn">
+                ثبت سفارش آنلاین و گفت‌وگو
+            </a>
+
             <a
                 href="https://wa.me/989176655089"
                 target="_blank"
@@ -104,15 +116,35 @@
 
 <!-- Footer -->
 <footer>
-    <h2>کیک خانگی پریا 🍰</h2>
+    <div class="footer-content">
 
-    <p>
-        تهیه‌شده با عشق برای لحظه‌های شیرین شما
-    </p>
+        <div class="footer-brand">
+            <span class="footer-brand-icon" aria-hidden="true">🍰</span>
+            <span>کیک خانگی پریا</span>
+        </div>
 
-    <p>
-        تمام حقوق محفوظ است ©
-    </p>
+        <p class="footer-description">
+            کیک‌های خانگی تازه و خوش‌طعم، برای شیرین‌تر کردن جشن‌ها
+            و ساختن خاطره‌هایی به‌یادماندنی.
+        </p>
+
+        <nav class="footer-links" aria-label="لینک‌های پایین صفحه">
+            <a href="#home">خانه</a>
+            <a href="#cakes">مشاهده کیک‌ها</a>
+            <a href="prices.html">قیمت کیک‌ها</a>
+            <a href="#contact">تماس با ما</a>
+        </nav>
+
+        <div class="footer-divider"></div>
+
+        <p class="footer-copyright">
+            تهیه‌شده با عشق برای لحظه‌های شیرین شما
+            <br>
+            تمام حقوق محفوظ است ©
+            <strong>کیک خانگی پریا</strong>
+        </p>
+
+    </div>
 </footer>
 
 <!-- Appwrite SDK -->
@@ -122,7 +154,6 @@
 <script src="script.js"></script>
 
 <script>
-/* تنظیمات Appwrite - مطابق پنل مدیریت */
 const APPWRITE_ENDPOINT = "https://nyc.cloud.appwrite.io/v1";
 const APPWRITE_PROJECT_ID = "6b2e41d7002c29ebda59";
 const APPWRITE_DATABASE_ID = "6b2e41ee0003d0aa8c7c";
@@ -150,7 +181,7 @@ function escapeCakeText(value) {
     });
 }
 
-/* ساخت آدرس عکس در Appwrite Storage */
+/* ساخت آدرس عکس */
 function getPublicCakeImage(fileId) {
     return publicStorage.getFileView({
         bucketId: APPWRITE_CAKE_BUCKET_ID,
@@ -158,19 +189,18 @@ function getPublicCakeImage(fileId) {
     });
 }
 
-/* دریافت و نمایش تمام کیک‌های ثبت‌شده */
+/* دریافت و نمایش کیک‌ها */
 async function loadPublicCakes() {
     const productGrid = document.getElementById("productGrid");
-    const status = document.getElementById("cakesStatus");
 
-    productGrid.innerHTML = '<p class="products-loading">در حال دریافت کیک‌ها...</p>';
+    productGrid.innerHTML =
+        '<p class="products-loading">در حال دریافت کیک‌ها...</p>';
 
     try {
         let allCakes = [];
         let offset = 0;
         const pageSize = 100;
 
-        /* صفحه‌بندی برای دریافت بیش از ۱۰۰ کیک */
         while (true) {
             const result = await publicTablesDB.listRows({
                 databaseId: APPWRITE_DATABASE_ID,
@@ -206,21 +236,32 @@ async function loadPublicCakes() {
             const cakeDescription = escapeCakeText(
                 cake.description || "تازه و خوشمزه، آماده سفارش شما"
             );
+
             const imageUrl = getPublicCakeImage(cake.image_id);
             const safeImageUrl = escapeCakeText(imageUrl);
+            const cakeId = encodeURIComponent(cake.$id);
 
             return `
                 <div class="product-card">
-                    <img
-                        src="${safeImageUrl}"
-                        alt="${cakeName}"
-                        loading="lazy"
-                        onerror="this.style.display='none';"
-                    >
+                    <a class="cake-details-link"
+                       href="cake-details.html?id=${cakeId}"
+                       aria-label="مشاهده جزئیات ${cakeName}">
 
-                    <h3>${cakeName}</h3>
+                        <img
+                            src="${safeImageUrl}"
+                            alt="${cakeName}"
+                            loading="lazy"
+                            onerror="this.style.display='none';"
+                        >
 
-                    <p>${cakeDescription}</p>
+                        <h3>${cakeName}</h3>
+
+                        <p>${cakeDescription}</p>
+
+                        <span class="cake-more-link">
+                            مشاهده جزئیات کیک ←
+                        </span>
+                    </a>
 
                     <button
                         type="button"
@@ -261,9 +302,10 @@ document.getElementById("productGrid").addEventListener("click", function(event)
     }
 });
 
-/* بارگذاری کیک‌ها هنگام باز شدن صفحه */
+/* بارگذاری کیک‌ها */
 loadPublicCakes();
 </script>
 
 </body>
 </html>
+```

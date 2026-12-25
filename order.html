@@ -1,0 +1,1190 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ثبت سفارش و گفت‌وگو | کیک خانگی پریا</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --gold:#b78a43;
+    --gold-dark:#94703a;
+    --cream:#fffaf1;
+    --text:#40372d;
+    --muted:#8b8175;
+    --border:#eee4d5;
+    --green:#39845d;
+    --red:#c45151;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Vazirmatn,sans-serif;
+    background:linear-gradient(135deg,#fffaf1,#f8efdf);
+    color:var(--text);
+    min-height:100vh;
+    padding:24px 12px;
+}
+
+.wrap{
+    width:100%;
+    max-width:760px;
+    margin:20px auto;
+}
+
+header{
+    text-align:center;
+    margin-bottom:22px;
+}
+
+header h1{
+    color:var(--gold-dark);
+    font-size:27px;
+}
+
+header p{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:7px;
+}
+
+.card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 12px 35px rgba(100,70,30,.07);
+    margin-bottom:18px;
+}
+
+h2{
+    font-size:19px;
+    color:var(--gold-dark);
+    margin-bottom:15px;
+}
+
+.note{
+    font-size:12px;
+    line-height:2;
+    color:var(--muted);
+    background:#fffaf1;
+    border:1px solid var(--border);
+    padding:12px;
+    border-radius:11px;
+    margin-bottom:17px;
+}
+
+.field{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:7px;
+}
+
+input,textarea{
+    width:100%;
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:13px;
+    font:inherit;
+    font-size:14px;
+    background:#fffdf9;
+    color:var(--text);
+    outline:none;
+}
+
+input:focus,textarea:focus{
+    border-color:var(--gold);
+}
+
+textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+button{
+    border:0;
+    border-radius:11px;
+    padding:12px 18px;
+    font:inherit;
+    font-weight:700;
+    cursor:pointer;
+}
+
+button:disabled{
+    opacity:.55;
+    cursor:not-allowed;
+}
+
+.primary{
+    background:var(--gold);
+    color:white;
+}
+
+.secondary{
+    background:#f0e7d8;
+    color:var(--gold-dark);
+}
+
+.full{
+    width:100%;
+}
+
+.hidden{
+    display:none!important;
+}
+
+.status{
+    font-size:13px;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:14px;
+    display:none;
+    line-height:1.8;
+    overflow-wrap:anywhere;
+}
+
+.status.show{
+    display:block;
+}
+
+.status.error{
+    background:#fff0f0;
+    color:#a33;
+}
+
+.status.ok{
+    background:#eef7ef;
+    color:#39734a;
+}
+
+.ticket{
+    background:#fff8e9;
+    border:1px dashed var(--gold);
+    padding:13px;
+    border-radius:12px;
+    margin:12px 0;
+    text-align:center;
+}
+
+.ticket strong{
+    display:block;
+    font-size:22px;
+    letter-spacing:2px;
+    color:var(--gold-dark);
+    direction:ltr;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.topbar h2{
+    margin-bottom:0;
+}
+
+.chat{
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+}
+
+.chat-head{
+    padding:14px;
+    background:#fffaf1;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+    line-height:1.9;
+}
+
+.messages{
+    padding:15px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    min-height:180px;
+    max-height:430px;
+    overflow:auto;
+    background:#fffdf9;
+}
+
+.bubble{
+    max-width:88%;
+    padding:11px 13px;
+    border-radius:13px;
+    font-size:13px;
+    line-height:1.9;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.bubble.mine{
+    align-self:flex-end;
+    background:#f9edda;
+    border-bottom-left-radius:4px;
+}
+
+.bubble.admin{
+    align-self:flex-start;
+    background:#efeee9;
+    border-bottom-right-radius:4px;
+}
+
+.bubble small{
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:5px;
+}
+
+.reply{
+    padding:13px;
+    border-top:1px solid var(--border);
+    display:flex;
+    gap:9px;
+    align-items:flex-end;
+}
+
+.reply textarea{
+    min-height:55px;
+    flex:1;
+}
+
+footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    padding:10px;
+}
+
+@media(max-width:600px){
+
+    .card{
+        padding:19px;
+    }
+
+    .reply{
+        flex-direction:column;
+    }
+
+    .reply button{
+        width:100%;
+    }
+
+    .bubble{
+        max-width:96%;
+    }
+
+    header h1{
+        font-size:23px;
+    }
+
+    .topbar{
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>
+    <h1>کیک خانگی پریا</h1>
+    <p>ثبت سفارش و گفت‌وگوی مستقیم با مدیریت</p>
+</header>
+
+
+<!-- شروع گفت‌وگو -->
+
+<section class="card" id="startCard">
+
+    <h2>شروع گفت‌وگو</h2>
+
+    <p class="note">
+        نام و شماره موبایل خود را وارد کن تا گفت‌وگوی اختصاصی‌ات ایجاد شود.
+        کد پیگیری را نگه دار.
+        فعلاً برای ادامه گفت‌وگو باید از همین مرورگر و همین دستگاه استفاده کنی.
+    </p>
+
+    <div id="startStatus" class="status"></div>
+
+    <form id="startForm">
+
+        <div class="field">
+            <label for="customerName">نام و نام خانوادگی</label>
+
+            <input
+                id="customerName"
+                maxlength="100"
+                required
+                autocomplete="name"
+                placeholder="نام شما"
+            >
+        </div>
+
+        <div class="field">
+            <label for="customerPhone">شماره موبایل</label>
+
+            <input
+                id="customerPhone"
+                maxlength="20"
+                required
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="مثلاً 09123456789"
+            >
+        </div>
+
+        <button
+            class="primary full"
+            id="startButton"
+            type="submit"
+        >
+            ورود به گفت‌وگو
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- بخش گفت‌وگو -->
+
+<section class="card hidden" id="chatCard">
+
+    <div class="topbar">
+
+        <h2>گفت‌وگوی شما</h2>
+
+        <button
+            class="secondary"
+            id="changeButton"
+            type="button"
+        >
+            خروج از گفت‌وگو
+        </button>
+
+    </div>
+
+
+    <div class="ticket">
+
+        کد پیگیری شما
+
+        <strong id="ticketCode">—</strong>
+
+    </div>
+
+
+    <div id="chatStatus" class="status"></div>
+
+
+    <div class="chat">
+
+        <div class="chat-head" id="chatHeader">
+            گفت‌وگو با مدیریت کیک خانگی پریا
+        </div>
+
+
+        <div class="messages" id="messages">
+
+            <div class="note">
+                در حال دریافت پیام‌ها...
+            </div>
+
+        </div>
+
+
+        <form class="reply" id="messageForm">
+
+            <textarea
+                id="messageText"
+                maxlength="2000"
+                required
+                placeholder="پیام یا جزئیات سفارش خود را بنویس..."
+            ></textarea>
+
+            <button
+                class="primary"
+                id="sendButton"
+                type="submit"
+            >
+                ارسال پیام
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <p class="note" style="margin-top:13px;margin-bottom:0">
+
+        برای دریافت پاسخ، همین صفحه را دوباره باز کن.
+        پیام‌های جدید هر ۱۰ ثانیه بررسی می‌شوند.
+
+    </p>
+
+</section>
+
+
+<footer>
+    کیک خانگی پریا | سفارش و پشتیبانی آنلاین
+</footer>
+
+</div>
+
+
+<!-- Appwrite SDK -->
+
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+
+
+<script>
+
+"use strict";
+
+
+// ======================================
+// تنظیمات Appwrite
+// ======================================
+
+const ENDPOINT = "https://nyc.cloud.appwrite.io/v1";
+
+const PROJECT_ID = "6b2e41d7002c29ebda59";
+
+const FUNCTION_ID = "6b2ec956001e48a6e61a";
+
+const SESSION_KEY = "paria_customer_conversation_v1";
+
+
+// ======================================
+// اتصال به Appwrite
+// ======================================
+
+const client = new Appwrite.Client()
+    .setEndpoint(ENDPOINT)
+    .setProject(PROJECT_ID);
+
+const account = new Appwrite.Account(client);
+
+const functions = new Appwrite.Functions(client);
+
+
+// ======================================
+// متغیرها
+// ======================================
+
+let customerUser = null;
+
+let conversation = null;
+
+let pollTimer = null;
+
+let loading = false;
+
+let sending = false;
+
+let restoring = false;
+
+
+// ======================================
+// ابزارهای عمومی
+// ======================================
+
+const $ = id => document.getElementById(id);
+
+
+function showStatus(id, text, type = "error") {
+
+    const el = $(id);
+
+    el.textContent = text;
+
+    el.className = "status show " + type;
+
+}
+
+
+function hideStatus(id) {
+
+    const el = $(id);
+
+    el.textContent = "";
+
+    el.className = "status";
+
+}
+
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(
+        /[&<>"']/g,
+        character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]
+    );
+
+}
+
+
+function formatDate(value) {
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return "";
+    }
+
+    return date.toLocaleString("fa-IR", {
+        dateStyle: "short",
+        timeStyle: "short"
+    });
+
+}
+
+
+// ======================================
+// اجرای تابع سمت سرور
+// ======================================
+
+async function callChatFunction(action, data = {}) {
+
+    const execution = await functions.createExecution({
+
+        functionId: FUNCTION_ID,
+
+        body: JSON.stringify({
+            action,
+            ...data
+        }),
+
+        async: false,
+
+        xpath: "/",
+
+        method: "POST",
+
+        headers: {
+            "content-type": "application/json"
+        }
+
+    });
+
+
+    let result = {};
+
+    try {
+
+        result = JSON.parse(execution.responseBody || "{}");
+
+    } catch (error) {
+
+        console.error("Invalid function response:", error);
+
+        throw new Error(
+            "پاسخ دریافتی از سرور قابل خواندن نیست."
+        );
+
+    }
+
+
+    const statusCode = Number(execution.responseStatusCode || 500);
+
+
+    if (
+        statusCode < 200 ||
+        statusCode >= 300 ||
+        result.success === false
+    ) {
+
+        throw new Error(
+            result.error ||
+            `خطای سرور (${statusCode})`
+        );
+
+    }
+
+
+    return result;
+
+}
+
+
+// ======================================
+// نشست ناشناس مشتری
+// ======================================
+
+async function ensureAnonymousSession() {
+
+    try {
+
+        return await account.get();
+
+    } catch (error) {
+
+        await account.createAnonymousSession();
+
+        return await account.get();
+
+    }
+
+}
+
+
+// ======================================
+// ذخیره اطلاعات گفت‌وگو
+// ======================================
+
+function saveLocal() {
+
+    if (!conversation) {
+        return;
+    }
+
+    localStorage.setItem(
+        SESSION_KEY,
+        JSON.stringify({
+            conversationId: conversation.$id,
+            ticketCode: conversation.ticket_code
+        })
+    );
+
+}
+
+
+// ======================================
+// شروع گفت‌وگو
+// ======================================
+
+async function startConversation(event) {
+
+    event.preventDefault();
+
+    if (sending || restoring) {
+        return;
+    }
+
+    const button = $("startButton");
+
+    button.disabled = true;
+
+    button.textContent = "در حال ایجاد گفت‌وگو...";
+
+    hideStatus("startStatus");
+
+
+    try {
+
+        const name = $("customerName").value.trim();
+
+        const phone = $("customerPhone").value.trim();
+
+
+        if (!name || !phone) {
+
+            throw new Error(
+                "نام و شماره موبایل را وارد کن."
+            );
+
+        }
+
+
+        // ایجاد یا دریافت نشست مشتری
+
+        customerUser = await ensureAnonymousSession();
+
+
+        // ایجاد گفت‌وگو از طریق تابع
+
+        const result = await callChatFunction(
+            "start",
+            {
+                name,
+                phone
+            }
+        );
+
+
+        if (!result.conversation) {
+
+            throw new Error(
+                "اطلاعات گفت‌وگو از سرور دریافت نشد."
+            );
+
+        }
+
+
+        conversation = result.conversation;
+
+        saveLocal();
+
+        showChat();
+
+        await refreshMessages();
+
+        startPolling();
+
+        showStatus(
+            "chatStatus",
+            "گفت‌وگوی شما با موفقیت ایجاد شد.",
+            "ok"
+        );
+
+
+    } catch (error) {
+
+        console.error("Start conversation error:", error);
+
+        showStatus(
+            "startStatus",
+            error.message ||
+            "ایجاد گفت‌وگو ناموفق بود. اتصال Appwrite را بررسی کن."
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent = "ورود به گفت‌وگو";
+
+    }
+
+}
+
+
+// ======================================
+// نمایش صفحه گفت‌وگو
+// ======================================
+
+function showChat() {
+
+    $("startCard").classList.add("hidden");
+
+    $("chatCard").classList.remove("hidden");
+
+
+    $("ticketCode").textContent =
+        conversation.ticket_code || "—";
+
+
+    $("chatHeader").textContent =
+        `گفت‌وگو با مدیریت کیک خانگی پریا · ${conversation.customer_name || ""}`;
+
+}
+
+
+// ======================================
+// دریافت پیام‌ها از تابع
+// ======================================
+
+async function refreshMessages() {
+
+    if (!conversation || loading) {
+        return;
+    }
+
+    loading = true;
+
+
+    try {
+
+        const result = await callChatFunction(
+            "customerMessages",
+            {
+                conversationId: conversation.$id
+            }
+        );
+
+
+        const rows = result.messages || [];
+
+
+        if (rows.length === 0) {
+
+            $("messages").innerHTML = `
+                <div class="note">
+                    هنوز پیامی ارسال نشده است.
+                    می‌توانی پیام یا جزئیات سفارشت را بنویسی.
+                </div>
+            `;
+
+        } else {
+
+            $("messages").innerHTML = rows.map(message => {
+
+                const isAdmin = message.sender === "admin";
+
+                return `
+                    <div class="bubble ${isAdmin ? "admin" : "mine"}">
+
+                        ${escapeHTML(message.message)}
+
+                        <small>
+                            ${isAdmin ? "پاسخ مدیریت" : "پیام شما"}
+                            ·
+                            ${formatDate(message.$createdAt)}
+                        </small>
+
+                    </div>
+                `;
+
+            }).join("");
+
+        }
+
+
+        $("messages").scrollTop =
+            $("messages").scrollHeight;
+
+
+        hideStatus("chatStatus");
+
+
+    } catch (error) {
+
+        console.error("Refresh messages error:", error);
+
+        showStatus(
+            "chatStatus",
+            error.message ||
+            "دریافت پیام‌ها ناموفق بود."
+        );
+
+    } finally {
+
+        loading = false;
+
+    }
+
+}
+
+
+// ======================================
+// ارسال پیام مشتری
+// ======================================
+
+async function sendMessage(event) {
+
+    event.preventDefault();
+
+    if (!conversation || sending) {
+        return;
+    }
+
+
+    const message = $("messageText").value.trim();
+
+    if (!message) {
+        return;
+    }
+
+
+    const button = $("sendButton");
+
+    sending = true;
+
+    button.disabled = true;
+
+    button.textContent = "در حال ارسال...";
+
+
+    try {
+
+        await callChatFunction(
+            "sendCustomerMessage",
+            {
+                conversationId: conversation.$id,
+                message
+            }
+        );
+
+
+        $("messageText").value = "";
+
+        hideStatus("chatStatus");
+
+        await refreshMessages();
+
+
+    } catch (error) {
+
+        console.error("Send message error:", error);
+
+        showStatus(
+            "chatStatus",
+            error.message ||
+            "ارسال پیام انجام نشد."
+        );
+
+    } finally {
+
+        sending = false;
+
+        button.disabled = false;
+
+        button.textContent = "ارسال پیام";
+
+    }
+
+}
+
+
+// ======================================
+// بازیابی گفت‌وگوی قبلی
+// ======================================
+
+async function restoreConversation() {
+
+    if (restoring) {
+        return false;
+    }
+
+    restoring = true;
+
+
+    try {
+
+        const saved = JSON.parse(
+            localStorage.getItem(SESSION_KEY) || "null"
+        );
+
+
+        if (!saved || !saved.conversationId) {
+
+            return false;
+
+        }
+
+
+        // بررسی نشست قبلی
+
+        customerUser = await account.get();
+
+
+        // بازیابی گفت‌وگو از تابع
+
+        const result = await callChatFunction(
+            "restore",
+            {
+                conversationId: saved.conversationId
+            }
+        );
+
+
+        if (!result.conversation) {
+
+            throw new Error(
+                "گفت‌وگوی قبلی پیدا نشد."
+            );
+
+        }
+
+
+        conversation = result.conversation;
+
+
+        if (
+            conversation.customer_user_id !== customerUser.$id
+        ) {
+
+            throw new Error(
+                "این گفت‌وگو متعلق به این نشست نیست."
+            );
+
+        }
+
+
+        showChat();
+
+        await refreshMessages();
+
+        startPolling();
+
+
+        return true;
+
+
+    } catch (error) {
+
+        console.warn(
+            "Restore conversation error:",
+            error
+        );
+
+
+        // اطلاعات قبلی را خودکار حذف نمی‌کنیم.
+
+        $("startCard").classList.remove("hidden");
+
+        $("chatCard").classList.add("hidden");
+
+
+        if (
+            localStorage.getItem(SESSION_KEY)
+        ) {
+
+            showStatus(
+                "startStatus",
+                "بازیابی گفت‌وگوی قبلی انجام نشد. ممکن است نشست قبلی در دسترس نباشد. " +
+                (error.message || "")
+            );
+
+        }
+
+
+        return false;
+
+
+    } finally {
+
+        restoring = false;
+
+    }
+
+}
+
+
+// ======================================
+// بررسی پیام‌های جدید
+// ======================================
+
+function startPolling() {
+
+    if (pollTimer) {
+
+        clearInterval(pollTimer);
+
+    }
+
+
+    pollTimer = setInterval(() => {
+
+        refreshMessages();
+
+    }, 10000);
+
+}
+
+
+// ======================================
+// خروج از گفت‌وگو
+// ======================================
+
+function leaveConversation() {
+
+    const confirmed = confirm(
+        "از گفت‌وگو خارج شوی؟ برای دسترسی دوباره به این گفت‌وگو به نشست قبلی نیاز داری."
+    );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    if (pollTimer) {
+
+        clearInterval(pollTimer);
+
+        pollTimer = null;
+
+    }
+
+
+    conversation = null;
+
+    customerUser = null;
+
+
+    localStorage.removeItem(SESSION_KEY);
+
+
+    $("chatCard").classList.add("hidden");
+
+    $("startCard").classList.remove("hidden");
+
+
+    $("startForm").reset();
+
+    $("messageForm").reset();
+
+
+    hideStatus("startStatus");
+
+    hideStatus("chatStatus");
+
+}
+
+
+// ======================================
+// رویدادها
+// ======================================
+
+$("startForm").addEventListener(
+    "submit",
+    startConversation
+);
+
+
+$("messageForm").addEventListener(
+    "submit",
+    sendMessage
+);
+
+
+$("changeButton").addEventListener(
+    "click",
+    leaveConversation
+);
+
+
+// ======================================
+// شروع برنامه
+// ======================================
+
+(async function initialize() {
+
+    $("startCard").classList.add("hidden");
+
+    $("chatCard").classList.add("hidden");
+
+
+    const restored = await restoreConversation();
+
+
+    if (!restored) {
+
+        $("startCard").classList.remove("hidden");
+
+    }
+
+})();
+
+</script>
+
+</body>
+</html>

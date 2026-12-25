@@ -5,837 +5,1567 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>پنل مدیریت | کیک خانگی پریا</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root {
-    --gold: #b78a43;
-    --gold-dark: #94703a;
-    --cream: #fffaf1;
-    --white: #ffffff;
-    --text: #40372d;
-    --muted: #8b8175;
-    --border: #eee4d5;
-    --green: #39845d;
-    --red: #c45151;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-    font-family: Vazirmatn, sans-serif;
-    background: var(--cream);
-    color: var(--text);
-    min-height: 100vh;
-}
-header {
-    background: white;
-    padding: 20px;
-    text-align: center;
-    border-bottom: 1px solid var(--border);
-}
-header h1 { color: var(--gold-dark); font-size: 25px; }
-header p { color: var(--muted); margin-top: 6px; font-size: 13px; }
-.container { width: 92%; max-width: 950px; margin: 35px auto; }
-.panel {
-    background: white;
-    padding: 28px;
-    border-radius: 18px;
-    border: 1px solid var(--border);
-    box-shadow: 0 8px 30px rgba(100,70,30,.05);
-    margin-bottom: 25px;
-}
-h2 { color: var(--gold-dark); font-size: 20px; margin-bottom: 20px; }
-.field { margin-bottom: 16px; }
-label { display: block; margin-bottom: 7px; font-weight: 600; font-size: 14px; }
-input, textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    outline: none;
-    font-family: inherit;
-    font-size: 14px;
-    background: #fffdf9;
-    color: var(--text);
-}
-textarea { min-height: 90px; resize: vertical; }
-input:focus, textarea:focus { border-color: var(--gold); }
-input[type="file"] { padding: 10px; }
-button {
-    border: none;
-    padding: 12px 20px;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .2s;
-}
-button:hover { opacity: .88; }
-button:disabled { opacity: .55; cursor: not-allowed; }
-.primary { background: var(--gold); color: white; }
-.secondary { background: #f0e7d8; color: var(--gold-dark); }
-.danger { background: #fbeaea; color: var(--red); }
-.success { background: #e8f5ed; color: var(--green); }
-.full { width: 100%; }
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-}
-.topbar h2 { margin: 0; }
-.price-item, .cake-item {
-    border: 1px solid var(--border);
-    padding: 17px;
-    border-radius: 13px;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-.price-item h3, .cake-item h3 { font-size: 16px; margin-bottom: 5px; }
-.price-item p, .cake-item p { color: var(--muted); font-size: 13px; }
-.price { color: var(--gold-dark); font-weight: 800; margin-top: 5px; }
-.actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.actions button { padding: 9px 13px; font-size: 12px; }
-.message {
-    padding: 12px;
-    border-radius: 10px;
-    margin-bottom: 15px;
-    font-size: 13px;
-    display: none;
-}
-.message.show { display: block; }
-.message.error { background: #fff0f0; color: #b43e3e; }
-.message.info { background: #f1f6ed; color: #42774b; }
-.empty { text-align: center; padding: 30px 10px; color: var(--muted); }
-.hidden { display: none !important; }
-.cake-thumb {
-    width: 112px;
-    height: 100px;
-    object-fit: contain;
-    background: #fffaf1;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    flex-shrink: 0;
-}
-.cake-info { flex: 1; min-width: 170px; }
-.form-note { color: var(--muted); font-size: 12px; margin-top: 6px; line-height: 1.9; }
-.preview-wrap { margin-top: 10px; }
-.preview-wrap img {
-    width: 150px;
-    height: 130px;
-    object-fit: contain;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: #fffaf1;
-}
-.section-note {
-    background: #fffaf1;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 12px;
-    border-radius: 10px;
-    font-size: 12px;
-    line-height: 1.9;
-    margin-bottom: 18px;
-}
-footer { text-align: center; padding: 25px; color: var(--muted); font-size: 12px; }
-@media(max-width:600px) {
-    .panel { padding: 20px; }
-    .price-item, .cake-item { align-items: flex-start; }
-    .actions { width: 100%; }
-    .actions button { flex: 1; }
-    .cake-thumb { width: 92px; height: 88px; }
+:root{--gold:#b78a43;--gold-dark:#94703a;--cream:#fffaf1;--white:#fff;--text:#40372d;--muted:#8b8175;--border:#eee4d5;--green:#39845d;--red:#c45151}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Vazirmatn,sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+header{background:#fff;padding:20px;text-align:center;border-bottom:1px solid var(--border)}
+header h1{color:var(--gold-dark);font-size:25px}
+header p{color:var(--muted);margin-top:6px;font-size:13px}
+.container{width:92%;max-width:1050px;margin:35px auto}
+.panel{background:#fff;padding:28px;border-radius:18px;border:1px solid var(--border);box-shadow:0 8px 30px rgba(100,70,30,.05);margin-bottom:25px}
+h2{color:var(--gold-dark);font-size:20px;margin-bottom:20px}
+.field{margin-bottom:16px}
+label{display:block;margin-bottom:7px;font-weight:600;font-size:14px}
+input,textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;outline:none;font-family:inherit;font-size:14px;background:#fffdf9;color:var(--text)}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--gold)}
+input[type=file]{padding:10px}
+button{border:0;padding:12px 20px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+button:hover{opacity:.88}
+button:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:var(--gold);color:#fff}
+.secondary{background:#f0e7d8;color:var(--gold-dark)}
+.danger{background:#fbeaea;color:var(--red)}
+.success{background:#e8f5ed;color:var(--green)}
+.full{width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.topbar h2{margin:0}
+.price-item,.cake-item{border:1px solid var(--border);padding:17px;border-radius:13px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.price-item h3,.cake-item h3{font-size:16px;margin-bottom:5px}
+.price-item p,.cake-item p{color:var(--muted);font-size:13px}
+.price{color:var(--gold-dark);font-weight:800;margin-top:5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{padding:9px 13px;font-size:12px}
+.message{padding:12px;border-radius:10px;margin-bottom:15px;font-size:13px;display:none}
+.message.show{display:block}
+.message.error{background:#fff0f0;color:#b43e3e}
+.message.info{background:#f1f6ed;color:#42774b}
+.empty{text-align:center;padding:30px 10px;color:var(--muted)}
+.hidden{display:none!important}
+.cake-thumb{width:112px;height:100px;object-fit:contain;background:#fffaf1;border:1px solid var(--border);border-radius:10px;flex-shrink:0}
+.cake-info{flex:1;min-width:170px}
+.form-note{color:var(--muted);font-size:12px;margin-top:6px;line-height:1.9}
+.preview-wrap{margin-top:10px}
+.preview-wrap img{width:150px;height:130px;object-fit:contain;border:1px solid var(--border);border-radius:10px;background:#fffaf1}
+.section-note{background:#fffaf1;border:1px solid var(--border);color:var(--muted);padding:12px;border-radius:10px;font-size:12px;line-height:1.9;margin-bottom:18px}
+.badge-count{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:20px;background:#c45151;color:#fff;font-size:12px;margin-right:6px}
+.inbox-layout{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.5fr);gap:16px}
+.conversation-list{border:1px solid var(--border);border-radius:13px;max-height:620px;overflow:auto}
+.conversation-row{width:100%;text-align:right;background:#fff;border-radius:0;border-bottom:1px solid var(--border);padding:14px;color:var(--text)}
+.conversation-row.active{background:#fff7e8;border-right:4px solid var(--gold)}
+.conversation-row strong{display:block;margin-bottom:4px}
+.conversation-row small{color:var(--muted)}
+.chat-box{border:1px solid var(--border);border-radius:13px;min-height:360px;display:flex;flex-direction:column;overflow:hidden}
+.chat-head{padding:14px;background:#fffaf1;border-bottom:1px solid var(--border)}
+.chat-head p{font-size:12px;color:var(--muted);margin-top:4px}
+.chat-messages{padding:15px;display:flex;flex-direction:column;gap:10px;min-height:280px;max-height:430px;overflow:auto;background:#fffdf9}
+.chat-bubble{max-width:85%;padding:11px 13px;border-radius:13px;line-height:1.9;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-bubble.customer{align-self:flex-start;background:#f0eee9;border-bottom-right-radius:4px}
+.chat-bubble.admin{align-self:flex-end;background:#f9edda;border-bottom-left-radius:4px}
+.chat-bubble small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.reply-form{padding:13px;border-top:1px solid var(--border);display:flex;gap:9px;align-items:flex-end}
+.reply-form textarea{min-height:55px;max-height:130px;flex:1}
+.reply-form button{min-width:95px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:700px){
+.panel{padding:20px}
+.price-item,.cake-item{align-items:flex-start}
+.actions{width:100%}
+.actions button{flex:1}
+.cake-thumb{width:92px;height:88px}
+.inbox-layout{grid-template-columns:1fr}
+.conversation-list{max-height:260px}
+.chat-bubble{max-width:94%}
+.reply-form{flex-direction:column}
+.reply-form button{width:100%}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-    <h1>کیک خانگی پریا</h1>
-    <p>پنل مدیریت قیمت‌ها و تصاویر کیک‌ها</p>
+<h1>کیک خانگی پریا</h1>
+<p>پنل مدیریت محصولات، قیمت‌ها و گفت‌وگوی مشتریان</p>
 </header>
 
 <main class="container">
-    <section class="panel" id="loginPanel">
-        <h2>ورود مدیر</h2>
-        <div id="loginMessage" class="message error"></div>
-        <form id="loginForm">
-            <div class="field">
-                <label for="email">ایمیل مدیر</label>
-                <input type="email" id="email" required autocomplete="username">
-            </div>
-            <div class="field">
-                <label for="password">رمز عبور</label>
-                <input type="password" id="password" required autocomplete="current-password">
-            </div>
-            <button type="submit" class="primary full" id="loginButton">ورود به پنل مدیریت</button>
-        </form>
-    </section>
 
-    <section id="adminPanel" class="hidden">
-        <div class="topbar">
-            <h2>مدیریت محصولات</h2>
-            <button class="danger" id="logoutButton">خروج از حساب</button>
-        </div>
+<section class="panel" id="loginPanel">
+<h2>ورود مدیر</h2>
+<div id="loginMessage" class="message error"></div>
 
-        <section class="panel">
-            <h2 id="cakeFormTitle">افزودن کیک جدید</h2>
-            <div class="section-note">
-                عکس، نام و توضیحات کیک را وارد کن. پس از ثبت، کیک در فهرست این پنل ذخیره می‌شود.
-                برای نمایش خودکار در صفحه اصلی، بخش نمایش کیک‌ها در index.html نیز باید به Appwrite متصل شود.
-            </div>
-            <div id="cakeMessage" class="message"></div>
-            <form id="cakeForm">
-                <div class="field">
-                    <label for="newCakeName">نام کیک</label>
-                    <input type="text" id="newCakeName" maxlength="100" placeholder="مثلاً کیک شکلاتی" required>
-                </div>
-                <div class="field">
-                    <label for="newCakeDescription">توضیحات کیک</label>
-                    <textarea id="newCakeDescription" maxlength="200" placeholder="توضیحات دلخواه درباره این کیک"></textarea>
-                </div>
-                <div class="field">
-                    <label for="cakeImage">انتخاب عکس کیک</label>
-                    <input type="file" id="cakeImage" accept="image/jpeg,image/png,image/webp">
-                    <p class="form-note">فرمت‌های مجاز: JPG، PNG و WEBP. حداکثر حجم پیشنهادی هر عکس ۱۰ مگابایت است. هنگام ویرایش، اگر عکس جدید انتخاب نکنی عکس قبلی باقی می‌ماند.</p>
-                    <div id="imagePreview" class="preview-wrap hidden">
-                        <img id="previewImage" alt="پیش‌نمایش عکس کیک">
-                    </div>
-                </div>
-                <button type="submit" class="primary" id="saveCakeButton">ثبت کیک</button>
-                <button type="button" class="secondary hidden" id="cancelCakeButton">لغو ویرایش</button>
-            </form>
-        </section>
+<form id="loginForm">
+<div class="field">
+<label for="email">ایمیل مدیر</label>
+<input type="email" id="email" required autocomplete="username">
+</div>
 
-        <section class="panel">
-            <div class="topbar">
-                <h2>فهرست کیک‌ها</h2>
-                <button class="secondary" id="refreshCakesButton">به‌روزرسانی</button>
-            </div>
-            <div id="cakeList"><div class="empty">در حال دریافت کیک‌ها...</div></div>
-        </section>
+<div class="field">
+<label for="password">رمز عبور</label>
+<input type="password" id="password" required autocomplete="current-password">
+</div>
 
-        <section class="panel">
-            <h2 id="formTitle">ثبت قیمت جدید</h2>
-            <div id="formMessage" class="message"></div>
-            <form id="priceForm">
-                <div class="field">
-                    <label for="cakeName">نام کیک</label>
-                    <input type="text" id="cakeName" maxlength="100" placeholder="مثلاً کیک شکلاتی" required>
-                </div>
-                <div class="field">
-                    <label for="cakeDescription">توضیحات</label>
-                    <input type="text" id="cakeDescription" maxlength="200" placeholder="توضیحات کوتاه کیک">
-                </div>
-                <div class="field">
-                    <label for="cakePrice">قیمت به تومان</label>
-                    <input type="number" id="cakePrice" min="0" step="1" placeholder="مثلاً 450000" required>
-                </div>
-                <button type="submit" class="primary" id="saveButton">ثبت قیمت</button>
-                <button type="button" class="secondary hidden" id="cancelButton">لغو ویرایش</button>
-            </form>
-        </section>
+<button type="submit" class="primary full" id="loginButton">ورود به پنل مدیریت</button>
+</form>
+</section>
 
-        <section class="panel">
-            <div class="topbar">
-                <h2>فهرست قیمت‌ها</h2>
-                <button class="secondary" id="refreshButton">به‌روزرسانی</button>
-            </div>
-            <div id="priceList"><div class="empty">در حال دریافت اطلاعات...</div></div>
-        </section>
-    </section>
+<section id="adminPanel" class="hidden">
+
+<div class="topbar">
+<h2>مدیریت پنل</h2>
+<button class="danger" id="logoutButton">خروج از حساب</button>
+</div>
+
+<!-- صندوق گفت‌وگوها -->
+<section class="panel" id="inboxPanel">
+
+<div class="topbar">
+<h2>
+گفت‌وگوی مشتریان
+<span id="unreadBadge" class="badge-count hidden">0</span>
+</h2>
+<button class="secondary" id="refreshInboxButton">به‌روزرسانی پیام‌ها</button>
+</div>
+
+<div class="section-note">
+پیام‌های مشتریان در این بخش نمایش داده می‌شوند.
+پیام‌های جدید به‌صورت خودکار هر ۱۵ ثانیه بررسی می‌شوند.
+</div>
+
+<div id="inboxMessage" class="message"></div>
+
+<div class="inbox-layout">
+
+<div>
+<h3 style="font-size:15px;margin-bottom:10px">فهرست گفت‌وگوها</h3>
+<div id="conversationList" class="conversation-list">
+<div class="empty">در حال دریافت گفت‌وگوها...</div>
+</div>
+</div>
+
+<div>
+<div id="chatBox" class="chat-box">
+<div class="empty">برای مشاهده پیام‌ها، یک گفت‌وگو را انتخاب کن.</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- افزودن کیک -->
+<section class="panel">
+
+<h2 id="cakeFormTitle">افزودن کیک جدید</h2>
+
+<div class="section-note">
+عکس، نام و توضیحات کیک را وارد کن.
+پس از ثبت، کیک در فهرست این پنل ذخیره می‌شود.
+</div>
+
+<div id="cakeMessage" class="message"></div>
+
+<form id="cakeForm">
+
+<div class="field">
+<label for="newCakeName">نام کیک</label>
+<input type="text" id="newCakeName" maxlength="100" placeholder="مثلاً کیک شکلاتی" required>
+</div>
+
+<div class="field">
+<label for="newCakeDescription">توضیحات کیک</label>
+<textarea id="newCakeDescription" maxlength="200" placeholder="توضیحات دلخواه درباره این کیک"></textarea>
+</div>
+
+<div class="field">
+<label for="cakeImage">انتخاب عکس کیک</label>
+<input type="file" id="cakeImage" accept="image/jpeg,image/png,image/webp">
+
+<p class="form-note">
+فرمت‌های مجاز: JPG، PNG و WEBP. حداکثر حجم ۱۰ مگابایت.
+هنگام ویرایش، اگر عکس جدید انتخاب نکنی عکس قبلی باقی می‌ماند.
+</p>
+
+<div id="imagePreview" class="preview-wrap hidden">
+<img id="previewImage" alt="پیش‌نمایش عکس کیک">
+</div>
+</div>
+
+<button type="submit" class="primary" id="saveCakeButton">ثبت کیک</button>
+<button type="button" class="secondary hidden" id="cancelCakeButton">لغو ویرایش</button>
+
+</form>
+</section>
+
+<!-- فهرست کیک‌ها -->
+<section class="panel">
+<div class="topbar">
+<h2>فهرست کیک‌ها</h2>
+<button class="secondary" id="refreshCakesButton">به‌روزرسانی</button>
+</div>
+<div id="cakeList">
+<div class="empty">در حال دریافت کیک‌ها...</div>
+</div>
+</section>
+
+<!-- ثبت قیمت -->
+<section class="panel">
+
+<h2 id="formTitle">ثبت قیمت جدید</h2>
+<div id="formMessage" class="message"></div>
+
+<form id="priceForm">
+
+<div class="field">
+<label for="cakeName">نام کیک</label>
+<input type="text" id="cakeName" maxlength="100" placeholder="مثلاً کیک شکلاتی" required>
+</div>
+
+<div class="field">
+<label for="cakeDescription">توضیحات</label>
+<input type="text" id="cakeDescription" maxlength="200" placeholder="توضیحات کوتاه کیک">
+</div>
+
+<div class="field">
+<label for="cakePrice">قیمت به تومان</label>
+<input type="number" id="cakePrice" min="0" step="1" placeholder="مثلاً 450000" required>
+</div>
+
+<button type="submit" class="primary" id="saveButton">ثبت قیمت</button>
+<button type="button" class="secondary hidden" id="cancelButton">لغو ویرایش</button>
+
+</form>
+</section>
+
+<!-- فهرست قیمت‌ها -->
+<section class="panel">
+<div class="topbar">
+<h2>فهرست قیمت‌ها</h2>
+<button class="secondary" id="refreshButton">به‌روزرسانی</button>
+</div>
+<div id="priceList">
+<div class="empty">در حال دریافت اطلاعات...</div>
+</div>
+</section>
+
+</section>
 </main>
 
-<footer>کیک خانگی پریا | مدیریت محصولات</footer>
+<footer>کیک خانگی پریا | مدیریت محصولات و پشتیبانی مشتریان</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+
 <script>
-/* تنظیمات پروژه Appwrite */
+/* =========================================
+   تنظیمات Appwrite
+========================================= */
+
 const ENDPOINT = "https://nyc.cloud.appwrite.io/v1";
 const PROJECT_ID = "6b2e41d7002c29ebda59";
 const DATABASE_ID = "6b2e41ee0003d0aa8c7c";
 
-/* شناسه جدول‌ها و فضای ذخیره عکس */
 const PRICE_TABLE_ID = "cake_prices";
 const CAKES_TABLE_ID = "cakes";
 const CAKE_BUCKET_ID = "cake_images";
 
-/* شناسه مدیر که در نسخه قبلی پنل تنظیم شده بود */
+const FUNCTION_ID = "6b2ec956001e48a6e61a";
+
 const ADMIN_USER_ID = "6b2e43b2001099b7274f";
 
-/* اتصال به Appwrite */
 const client = new Appwrite.Client()
-    .setEndpoint(ENDPOINT)
-    .setProject(PROJECT_ID);
+  .setEndpoint(ENDPOINT)
+  .setProject(PROJECT_ID);
 
 const account = new Appwrite.Account(client);
 const tablesDB = new Appwrite.TablesDB(client);
 const storage = new Appwrite.Storage(client);
+const functions = new Appwrite.Functions(client);
 
-/* عناصر صفحه */
-const loginPanel = document.getElementById("loginPanel");
-const adminPanel = document.getElementById("adminPanel");
-const loginForm = document.getElementById("loginForm");
-const priceForm = document.getElementById("priceForm");
-const priceList = document.getElementById("priceList");
-const cakeForm = document.getElementById("cakeForm");
-const cakeList = document.getElementById("cakeList");
+const $ = id => document.getElementById(id);
 
 let currentUser = null;
+
 let editingPriceId = null;
 let editingCakeId = null;
 let oldCakeImageId = null;
 let previewObjectUrl = null;
 
-/* پیام‌های صفحه */
-function showMessage(elementId, message, type = "error") {
-    const element = document.getElementById(elementId);
-    element.textContent = message;
-    element.className = "message show " + type;
-}
-function hideMessage(elementId) {
-    const element = document.getElementById(elementId);
-    element.textContent = "";
-    element.className = "message";
+let selectedConversationId = null;
+let selectedConversation = null;
+
+let inboxPoller = null;
+let inboxRequestRunning = false;
+
+
+/* =========================================
+   ابزارهای عمومی
+========================================= */
+
+function showMessage(id, message, type = "error") {
+  const el = $(id);
+  el.textContent = message;
+  el.className = "message show " + type;
 }
 
-/* امن‌سازی متن برای نمایش در HTML */
+function hideMessage(id) {
+  const el = $(id);
+  el.textContent = "";
+  el.className = "message";
+}
+
 function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, function(char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        }[char];
-    });
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  }[c]));
 }
 
-/* بررسی ورود و دسترسی مدیر */
-async function checkAdmin() {
-    try {
-        const user = await account.get();
-
-        if (user.$id !== ADMIN_USER_ID) {
-            loginPanel.classList.remove("hidden");
-            adminPanel.classList.add("hidden");
-            showMessage("loginMessage", "این حساب اجازه ورود به پنل مدیریت را ندارد.");
-            return;
-        }
-
-        currentUser = user;
-        loginPanel.classList.add("hidden");
-        adminPanel.classList.remove("hidden");
-
-        await Promise.all([loadPrices(), loadCakes()]);
-    } catch (error) {
-        currentUser = null;
-        loginPanel.classList.remove("hidden");
-        adminPanel.classList.add("hidden");
-    }
-}
-
-/* ورود مدیر */
-loginForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const button = document.getElementById("loginButton");
-
-    button.disabled = true;
-    button.textContent = "در حال ورود...";
-    hideMessage("loginMessage");
-
-    try {
-        await account.createEmailPasswordSession({ email, password });
-        await checkAdmin();
-
-        if (!currentUser) {
-            try {
-                await account.deleteSession({ sessionId: "current" });
-            } catch (error) {
-                console.error(error);
-            }
-        }
-    } catch (error) {
-        showMessage("loginMessage", "ورود ناموفق بود. ایمیل، رمز عبور و اتصال را بررسی کن.");
-    } finally {
-        button.disabled = false;
-        button.textContent = "ورود به پنل مدیریت";
-    }
-});
-
-/* ---------------- مدیریت قیمت‌ها ---------------- */
-async function loadPrices() {
-    priceList.innerHTML = '<div class="empty">در حال دریافت قیمت‌ها...</div>';
-
-    try {
-        const result = await tablesDB.listRows({
-            databaseId: DATABASE_ID,
-            tableId: PRICE_TABLE_ID,
-            queries: [Appwrite.Query.limit(100)]
-        });
-
-        if (!result.rows.length) {
-            priceList.innerHTML = '<div class="empty">هنوز قیمتی ثبت نشده است.</div>';
-            return;
-        }
-
-        priceList.innerHTML = result.rows.map(row => `
-            <article class="price-item">
-                <div>
-                    <h3>${escapeHTML(row.cake_name)}</h3>
-                    <p>${escapeHTML(row.description || "بدون توضیحات")}</p>
-                    <div class="price">${Number(row.price).toLocaleString("fa-IR")} تومان</div>
-                </div>
-                <div class="actions">
-                    <button class="success" data-price-edit="${escapeHTML(row.$id)}">ویرایش</button>
-                    <button class="danger" data-price-delete="${escapeHTML(row.$id)}">حذف</button>
-                </div>
-            </article>
-        `).join("");
-    } catch (error) {
-        console.error(error);
-        priceList.innerHTML = '<div class="empty">دریافت قیمت‌ها ناموفق بود. دسترسی Read را بررسی کن.</div>';
-    }
-}
-
-priceForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    if (!isCurrentAdmin()) {
-        alert("دسترسی مدیر تأیید نشده است.");
-        return;
-    }
-
-    const cakeName = document.getElementById("cakeName").value.trim();
-    const description = document.getElementById("cakeDescription").value.trim();
-    const price = Number(document.getElementById("cakePrice").value);
-
-    if (!cakeName || !Number.isSafeInteger(price) || price < 0) {
-        showMessage("formMessage", "نام و قیمت معتبر وارد کن.");
-        return;
-    }
-
-    const data = { cake_name: cakeName, description, price };
-    const button = document.getElementById("saveButton");
-
-    button.disabled = true;
-    button.textContent = "در حال ذخیره...";
-
-    try {
-        if (editingPriceId) {
-            await tablesDB.updateRow({
-                databaseId: DATABASE_ID,
-                tableId: PRICE_TABLE_ID,
-                rowId: editingPriceId,
-                data
-            });
-            showMessage("formMessage", "قیمت با موفقیت ویرایش شد.", "info");
-        } else {
-            await tablesDB.createRow({
-                databaseId: DATABASE_ID,
-                tableId: PRICE_TABLE_ID,
-                rowId: Appwrite.ID.unique(),
-                data
-            });
-            showMessage("formMessage", "قیمت جدید با موفقیت ثبت شد.", "info");
-        }
-
-        resetPriceForm();
-        await loadPrices();
-    } catch (error) {
-        console.error(error);
-        showMessage("formMessage", "ذخیره انجام نشد. مجوزهای جدول قیمت‌ها را بررسی کن.");
-    } finally {
-        button.disabled = false;
-        button.textContent = editingPriceId ? "ذخیره تغییرات" : "ثبت قیمت";
-    }
-});
-
-priceList.addEventListener("click", async function(event) {
-    const editButton = event.target.closest("[data-price-edit]");
-    const deleteButton = event.target.closest("[data-price-delete]");
-
-    if (editButton) {
-        try {
-            const row = await tablesDB.getRow({
-                databaseId: DATABASE_ID,
-                tableId: PRICE_TABLE_ID,
-                rowId: editButton.dataset.priceEdit
-            });
-
-            editingPriceId = row.$id;
-            document.getElementById("cakeName").value = row.cake_name;
-            document.getElementById("cakeDescription").value = row.description || "";
-            document.getElementById("cakePrice").value = row.price;
-            document.getElementById("formTitle").textContent = "ویرایش قیمت کیک";
-            document.getElementById("saveButton").textContent = "ذخیره تغییرات";
-            document.getElementById("cancelButton").classList.remove("hidden");
-            document.getElementById("cakeName").focus();
-            window.scrollTo({ top: document.getElementById("formTitle").offsetTop - 30, behavior: "smooth" });
-        } catch (error) {
-            alert("دریافت اطلاعات این قیمت ناموفق بود.");
-        }
-    }
-
-    if (deleteButton) {
-        if (!confirm("آیا از حذف این قیمت مطمئن هستی؟")) return;
-
-        try {
-            await tablesDB.deleteRow({
-                databaseId: DATABASE_ID,
-                tableId: PRICE_TABLE_ID,
-                rowId: deleteButton.dataset.priceDelete
-            });
-            await loadPrices();
-        } catch (error) {
-            alert("حذف قیمت انجام نشد. دسترسی‌ها را بررسی کن.");
-            console.error(error);
-        }
-    }
-});
-
-function resetPriceForm() {
-    editingPriceId = null;
-    priceForm.reset();
-    document.getElementById("formTitle").textContent = "ثبت قیمت جدید";
-    document.getElementById("saveButton").textContent = "ثبت قیمت";
-    document.getElementById("cancelButton").classList.add("hidden");
-}
-document.getElementById("cancelButton").addEventListener("click", resetPriceForm);
-document.getElementById("refreshButton").addEventListener("click", loadPrices);
-
-/* ---------------- مدیریت کیک‌ها و عکس‌ها ---------------- */
 function isCurrentAdmin() {
-    return Boolean(currentUser && currentUser.$id === ADMIN_USER_ID);
+  return Boolean(currentUser && currentUser.$id === ADMIN_USER_ID);
 }
 
 function getCakeImageUrl(fileId) {
-    return storage.getFileView({
-        bucketId: CAKE_BUCKET_ID,
-        fileId: fileId
-    });
+  return storage.getFileView({
+    bucketId: CAKE_BUCKET_ID,
+    fileId
+  });
 }
 
-async function loadCakes() {
-    cakeList.innerHTML = '<div class="empty">در حال دریافت کیک‌ها...</div>';
+function formatDate(value) {
+  if (!value) return "";
 
-    try {
-        let allRows = [];
-        let offset = 0;
-        const pageSize = 100;
+  const d = new Date(value);
 
-        while (true) {
-            const result = await tablesDB.listRows({
-                databaseId: DATABASE_ID,
-                tableId: CAKES_TABLE_ID,
-                queries: [
-                    Appwrite.Query.limit(pageSize),
-                    Appwrite.Query.offset(offset),
-                    Appwrite.Query.orderDesc("$createdAt")
-                ]
-            });
+  if (Number.isNaN(d.getTime())) return "";
 
-            allRows = allRows.concat(result.rows);
-            if (result.rows.length < pageSize) break;
-            offset += pageSize;
-        }
-
-        if (!allRows.length) {
-            cakeList.innerHTML = '<div class="empty">هنوز کیکی ثبت نشده است. از فرم بالا اولین کیک را اضافه کن.</div>';
-            return;
-        }
-
-        cakeList.innerHTML = allRows.map(row => {
-            const imageUrl = getCakeImageUrl(row.image_id);
-            return `
-                <article class="cake-item">
-                    <img class="cake-thumb" src="${escapeHTML(imageUrl)}" alt="${escapeHTML(row.cake_name)}" loading="lazy">
-                    <div class="cake-info">
-                        <h3>${escapeHTML(row.cake_name)}</h3>
-                        <p>${escapeHTML(row.description || "بدون توضیحات")}</p>
-                    </div>
-                    <div class="actions">
-                        <button class="success" data-cake-edit="${escapeHTML(row.$id)}">ویرایش</button>
-                        <button class="danger" data-cake-delete="${escapeHTML(row.$id)}">حذف</button>
-                    </div>
-                </article>
-            `;
-        }).join("");
-    } catch (error) {
-        console.error(error);
-        cakeList.innerHTML = '<div class="empty">دریافت کیک‌ها ناموفق بود. شناسه جدول، ستون‌ها و مجوز Read را بررسی کن.</div>';
-    }
+  return d.toLocaleString("fa-IR", {
+    dateStyle: "short",
+    timeStyle: "short"
+  });
 }
 
-function resetCakeForm() {
-    editingCakeId = null;
-    oldCakeImageId = null;
-    cakeForm.reset();
-    document.getElementById("cakeFormTitle").textContent = "افزودن کیک جدید";
-    document.getElementById("saveCakeButton").textContent = "ثبت کیک";
-    document.getElementById("cancelCakeButton").classList.add("hidden");
-    document.getElementById("imagePreview").classList.add("hidden");
 
-    if (previewObjectUrl) {
-        URL.revokeObjectURL(previewObjectUrl);
-        previewObjectUrl = null;
+/* =========================================
+   ارتباط با تابع امن چت
+========================================= */
+
+async function callChatFunction(action, data = {}) {
+
+  const execution = await functions.createExecution({
+    functionId: FUNCTION_ID,
+    body: JSON.stringify({
+      action,
+      ...data
+    }),
+    async: false,
+    xpath: "/",
+    method: "POST",
+    headers: {
+      "content-type": "application/json"
     }
+  });
+
+  const statusCode = Number(execution.responseStatusCode || 500);
+
+  let result = {};
+
+  try {
+    result = JSON.parse(execution.responseBody || "{}");
+  } catch (error) {
+    throw new Error("پاسخ سرور قابل خواندن نیست.");
+  }
+
+  if (
+    statusCode < 200 ||
+    statusCode >= 300 ||
+    result.success === false
+  ) {
+    throw new Error(
+      result.error || `خطای سرور (${statusCode})`
+    );
+  }
+
+  return result;
 }
 
-document.getElementById("cakeImage").addEventListener("change", function() {
-    const file = this.files && this.files[0];
-    const previewBox = document.getElementById("imagePreview");
-    const previewImage = document.getElementById("previewImage");
 
-    if (previewObjectUrl) {
-        URL.revokeObjectURL(previewObjectUrl);
-        previewObjectUrl = null;
+/* =========================================
+   ورود و احراز هویت مدیر
+========================================= */
+
+async function checkAdmin() {
+
+  try {
+
+    const user = await account.get();
+
+    if (user.$id !== ADMIN_USER_ID) {
+
+      currentUser = null;
+
+      $("loginPanel").classList.remove("hidden");
+      $("adminPanel").classList.add("hidden");
+
+      showMessage(
+        "loginMessage",
+        "این حساب اجازه ورود به پنل مدیریت را ندارد."
+      );
+
+      return;
     }
 
-    if (!file) {
-        previewBox.classList.add("hidden");
-        return;
-    }
+    currentUser = user;
 
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-        alert("فقط عکس JPG، PNG یا WEBP انتخاب کن.");
-        this.value = "";
-        previewBox.classList.add("hidden");
-        return;
-    }
+    $("loginPanel").classList.add("hidden");
+    $("adminPanel").classList.remove("hidden");
 
-    if (file.size > 10 * 1024 * 1024) {
-        alert("حجم عکس باید کمتر از ۱۰ مگابایت باشد.");
-        this.value = "";
-        previewBox.classList.add("hidden");
-        return;
-    }
+    await Promise.all([
+      loadPrices(),
+      loadCakes(),
+      refreshInbox()
+    ]);
 
-    previewObjectUrl = URL.createObjectURL(file);
-    previewImage.src = previewObjectUrl;
-    previewBox.classList.remove("hidden");
-});
+    startInboxPolling();
 
-cakeForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    if (!isCurrentAdmin()) {
-        showMessage("cakeMessage", "دسترسی مدیر تأیید نشده است.");
-        return;
-    }
-
-    const cakeName = document.getElementById("newCakeName").value.trim();
-    const description = document.getElementById("newCakeDescription").value.trim();
-    const imageFile = document.getElementById("cakeImage").files[0];
-
-    if (!cakeName) {
-        showMessage("cakeMessage", "نام کیک را وارد کن.");
-        return;
-    }
-    if (!editingCakeId && !imageFile) {
-        showMessage("cakeMessage", "برای ثبت کیک جدید، ابتدا عکس آن را انتخاب کن.");
-        return;
-    }
-    if (imageFile && !["image/jpeg", "image/png", "image/webp"].includes(imageFile.type)) {
-        showMessage("cakeMessage", "فرمت عکس باید JPG، PNG یا WEBP باشد.");
-        return;
-    }
-    if (imageFile && imageFile.size > 10 * 1024 * 1024) {
-        showMessage("cakeMessage", "حجم عکس باید کمتر از ۱۰ مگابایت باشد.");
-        return;
-    }
-
-    const button = document.getElementById("saveCakeButton");
-    button.disabled = true;
-    button.textContent = "در حال ذخیره...";
-    hideMessage("cakeMessage");
-
-    let newlyUploadedFileId = null;
-
-    try {
-        let imageId = oldCakeImageId;
-
-        if (imageFile) {
-            const uploadedFile = await storage.createFile({
-                bucketId: CAKE_BUCKET_ID,
-                fileId: Appwrite.ID.unique(),
-                file: imageFile,
-                permissions: [
-                    Appwrite.Permission.read(Appwrite.Role.any()),
-                    Appwrite.Permission.update(Appwrite.Role.user(currentUser.$id)),
-                    Appwrite.Permission.delete(Appwrite.Role.user(currentUser.$id))
-                ]
-            });
-
-            newlyUploadedFileId = uploadedFile.$id;
-            imageId = uploadedFile.$id;
-        }
-
-        const rowData = {
-            cake_name: cakeName,
-            description: description,
-            image_id: imageId
-        };
-
-        if (editingCakeId) {
-            await tablesDB.updateRow({
-                databaseId: DATABASE_ID,
-                tableId: CAKES_TABLE_ID,
-                rowId: editingCakeId,
-                data: rowData
-            });
-
-            if (imageFile && oldCakeImageId && oldCakeImageId !== imageId) {
-                try {
-                    await storage.deleteFile({
-                        bucketId: CAKE_BUCKET_ID,
-                        fileId: oldCakeImageId
-                    });
-                } catch (deleteOldError) {
-                    console.warn("عکس قبلی حذف نشد:", deleteOldError);
-                }
-            }
-
-            showMessage("cakeMessage", "اطلاعات کیک با موفقیت ویرایش شد.", "info");
-        } else {
-            await tablesDB.createRow({
-                databaseId: DATABASE_ID,
-                tableId: CAKES_TABLE_ID,
-                rowId: Appwrite.ID.unique(),
-                data: rowData,
-                permissions: [
-                    Appwrite.Permission.read(Appwrite.Role.any()),
-                    Appwrite.Permission.update(Appwrite.Role.user(currentUser.$id)),
-                    Appwrite.Permission.delete(Appwrite.Role.user(currentUser.$id))
-                ]
-            });
-
-            showMessage("cakeMessage", "کیک جدید با موفقیت ثبت شد.", "info");
-        }
-
-        resetCakeForm();
-        await loadCakes();
-    } catch (error) {
-        console.error(error);
-
-        if (newlyUploadedFileId) {
-            try {
-                await storage.deleteFile({
-                    bucketId: CAKE_BUCKET_ID,
-                    fileId: newlyUploadedFileId
-                });
-            } catch (cleanupError) {
-                console.warn("پاک‌سازی عکس آپلودشده ناموفق بود:", cleanupError);
-            }
-        }
-
-        showMessage(
-            "cakeMessage",
-            "ذخیره کیک انجام نشد. مجوزهای Create در جدول و Bucket و تنظیم File Security را بررسی کن."
-        );
-    } finally {
-        button.disabled = false;
-        button.textContent = editingCakeId ? "ذخیره تغییرات" : "ثبت کیک";
-    }
-});
-
-cakeList.addEventListener("click", async function(event) {
-    const editButton = event.target.closest("[data-cake-edit]");
-    const deleteButton = event.target.closest("[data-cake-delete]");
-
-    if (editButton) {
-        try {
-            const row = await tablesDB.getRow({
-                databaseId: DATABASE_ID,
-                tableId: CAKES_TABLE_ID,
-                rowId: editButton.dataset.cakeEdit
-            });
-
-            editingCakeId = row.$id;
-            oldCakeImageId = row.image_id;
-
-            document.getElementById("newCakeName").value = row.cake_name || "";
-            document.getElementById("newCakeDescription").value = row.description || "";
-            document.getElementById("cakeImage").value = "";
-            document.getElementById("cakeFormTitle").textContent = "ویرایش کیک";
-            document.getElementById("saveCakeButton").textContent = "ذخیره تغییرات";
-            document.getElementById("cancelCakeButton").classList.remove("hidden");
-
-            document.getElementById("imagePreview").classList.remove("hidden");
-            document.getElementById("previewImage").src = getCakeImageUrl(row.image_id);
-
-            document.getElementById("cakeFormTitle").scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-        } catch (error) {
-            console.error(error);
-            alert("دریافت اطلاعات این کیک ناموفق بود.");
-        }
-    }
-
-    if (deleteButton) {
-        const rowId = deleteButton.dataset.cakeDelete;
-        if (!confirm("آیا از حذف این کیک و عکس آن مطمئن هستی؟")) return;
-
-        try {
-            const row = await tablesDB.getRow({
-                databaseId: DATABASE_ID,
-                tableId: CAKES_TABLE_ID,
-                rowId
-            });
-
-            await tablesDB.deleteRow({
-                databaseId: DATABASE_ID,
-                tableId: CAKES_TABLE_ID,
-                rowId
-            });
-
-            try {
-                await storage.deleteFile({
-                    bucketId: CAKE_BUCKET_ID,
-                    fileId: row.image_id
-                });
-            } catch (fileError) {
-                console.warn("ردیف حذف شد اما حذف عکس ناموفق بود:", fileError);
-                alert("اطلاعات کیک حذف شد، اما عکس آن حذف نشد. مجوز Delete فایل را بررسی کن.");
-            }
-
-            await loadCakes();
-        } catch (error) {
-            console.error(error);
-            alert("حذف کیک انجام نشد. مجوز Delete جدول و Bucket را بررسی کن.");
-        }
-    }
-});
-
-document.getElementById("cancelCakeButton").addEventListener("click", resetCakeForm);
-document.getElementById("refreshCakesButton").addEventListener("click", loadCakes);
-
-/* خروج مدیر */
-document.getElementById("logoutButton").addEventListener("click", async function() {
-    try {
-        await account.deleteSession({ sessionId: "current" });
-    } catch (error) {
-        console.error(error);
-    }
+  } catch (error) {
 
     currentUser = null;
-    adminPanel.classList.add("hidden");
-    loginPanel.classList.remove("hidden");
-    loginForm.reset();
+
+    $("loginPanel").classList.remove("hidden");
+    $("adminPanel").classList.add("hidden");
+
+  }
+}
+
+
+$("loginForm").addEventListener("submit", async e => {
+
+  e.preventDefault();
+
+  const button = $("loginButton");
+
+  button.disabled = true;
+  button.textContent = "در حال ورود...";
+
+  hideMessage("loginMessage");
+
+  try {
+
+    await account.createEmailPasswordSession({
+      email: $("email").value.trim(),
+      password: $("password").value
+    });
+
+    await checkAdmin();
+
+    if (!currentUser) {
+
+      try {
+        await account.deleteSession({
+          sessionId: "current"
+        });
+      } catch (_) {}
+
+    }
+
+  } catch (error) {
+
+    console.error(error);
+
+    showMessage(
+      "loginMessage",
+      "ورود ناموفق بود. ایمیل، رمز عبور و اتصال را بررسی کن."
+    );
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "ورود به پنل مدیریت";
+
+  }
+
 });
 
-/* بررسی وضعیت ورود هنگام باز شدن صفحه */
+
+/* =========================================
+   مدیریت قیمت‌ها
+========================================= */
+
+async function loadPrices() {
+
+  $("priceList").innerHTML =
+    '<div class="empty">در حال دریافت قیمت‌ها...</div>';
+
+  try {
+
+    const result = await tablesDB.listRows({
+      databaseId: DATABASE_ID,
+      tableId: PRICE_TABLE_ID,
+      queries: [
+        Appwrite.Query.limit(100)
+      ]
+    });
+
+    if (!result.rows.length) {
+
+      $("priceList").innerHTML =
+        '<div class="empty">هنوز قیمتی ثبت نشده است.</div>';
+
+      return;
+    }
+
+    $("priceList").innerHTML = result.rows.map(row => `
+
+      <article class="price-item">
+
+        <div>
+          <h3>${escapeHTML(row.cake_name)}</h3>
+
+          <p>${escapeHTML(row.description || "بدون توضیحات")}</p>
+
+          <div class="price">
+            ${Number(row.price).toLocaleString("fa-IR")} تومان
+          </div>
+        </div>
+
+        <div class="actions">
+
+          <button class="success"
+            data-price-edit="${escapeHTML(row.$id)}">
+            ویرایش
+          </button>
+
+          <button class="danger"
+            data-price-delete="${escapeHTML(row.$id)}">
+            حذف
+          </button>
+
+        </div>
+
+      </article>
+
+    `).join("");
+
+  } catch (error) {
+
+    console.error(error);
+
+    $("priceList").innerHTML =
+      '<div class="empty">دریافت قیمت‌ها ناموفق بود. دسترسی Read را بررسی کن.</div>';
+
+  }
+
+}
+
+
+$("priceForm").addEventListener("submit", async e => {
+
+  e.preventDefault();
+
+  if (!isCurrentAdmin()) {
+    alert("دسترسی مدیر تأیید نشده است.");
+    return;
+  }
+
+  const cakeName = $("cakeName").value.trim();
+  const description = $("cakeDescription").value.trim();
+  const price = Number($("cakePrice").value);
+
+  if (!cakeName || !Number.isSafeInteger(price) || price < 0) {
+
+    showMessage(
+      "formMessage",
+      "نام و قیمت معتبر وارد کن."
+    );
+
+    return;
+  }
+
+  const button = $("saveButton");
+
+  button.disabled = true;
+  button.textContent = "در حال ذخیره...";
+
+  try {
+
+    const data = {
+      cake_name: cakeName,
+      description,
+      price
+    };
+
+    if (editingPriceId) {
+
+      await tablesDB.updateRow({
+        databaseId: DATABASE_ID,
+        tableId: PRICE_TABLE_ID,
+        rowId: editingPriceId,
+        data
+      });
+
+      showMessage(
+        "formMessage",
+        "قیمت با موفقیت ویرایش شد.",
+        "info"
+      );
+
+    } else {
+
+      await tablesDB.createRow({
+        databaseId: DATABASE_ID,
+        tableId: PRICE_TABLE_ID,
+        rowId: Appwrite.ID.unique(),
+        data
+      });
+
+      showMessage(
+        "formMessage",
+        "قیمت جدید با موفقیت ثبت شد.",
+        "info"
+      );
+
+    }
+
+    resetPriceForm();
+
+    await loadPrices();
+
+  } catch (error) {
+
+    console.error(error);
+
+    showMessage(
+      "formMessage",
+      "ذخیره انجام نشد. مجوزهای جدول قیمت‌ها را بررسی کن."
+    );
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = editingPriceId
+      ? "ذخیره تغییرات"
+      : "ثبت قیمت";
+
+  }
+
+});
+
+
+$("priceList").addEventListener("click", async e => {
+
+  const edit = e.target.closest("[data-price-edit]");
+  const del = e.target.closest("[data-price-delete]");
+
+  if (edit) {
+
+    try {
+
+      const row = await tablesDB.getRow({
+        databaseId: DATABASE_ID,
+        tableId: PRICE_TABLE_ID,
+        rowId: edit.dataset.priceEdit
+      });
+
+      editingPriceId = row.$id;
+
+      $("cakeName").value = row.cake_name;
+      $("cakeDescription").value = row.description || "";
+      $("cakePrice").value = row.price;
+
+      $("formTitle").textContent = "ویرایش قیمت کیک";
+      $("saveButton").textContent = "ذخیره تغییرات";
+      $("cancelButton").classList.remove("hidden");
+
+      $("cakeName").focus();
+
+    } catch (error) {
+
+      alert("دریافت اطلاعات این قیمت ناموفق بود.");
+
+    }
+
+  }
+
+  if (del && confirm("آیا از حذف این قیمت مطمئن هستی؟")) {
+
+    try {
+
+      await tablesDB.deleteRow({
+        databaseId: DATABASE_ID,
+        tableId: PRICE_TABLE_ID,
+        rowId: del.dataset.priceDelete
+      });
+
+      await loadPrices();
+
+    } catch (error) {
+
+      alert("حذف قیمت انجام نشد. دسترسی‌ها را بررسی کن.");
+
+      console.error(error);
+
+    }
+
+  }
+
+});
+
+
+function resetPriceForm() {
+
+  editingPriceId = null;
+
+  $("priceForm").reset();
+
+  $("formTitle").textContent = "ثبت قیمت جدید";
+  $("saveButton").textContent = "ثبت قیمت";
+
+  $("cancelButton").classList.add("hidden");
+
+}
+
+$("cancelButton").addEventListener("click", resetPriceForm);
+$("refreshButton").addEventListener("click", loadPrices);
+
+
+/* =========================================
+   مدیریت کیک‌ها و تصاویر
+========================================= */
+
+async function loadCakes() {
+
+  $("cakeList").innerHTML =
+    '<div class="empty">در حال دریافت کیک‌ها...</div>';
+
+  try {
+
+    let rows = [];
+    let offset = 0;
+
+    while (true) {
+
+      const result = await tablesDB.listRows({
+        databaseId: DATABASE_ID,
+        tableId: CAKES_TABLE_ID,
+        queries: [
+          Appwrite.Query.limit(100),
+          Appwrite.Query.offset(offset),
+          Appwrite.Query.orderDesc("$createdAt")
+        ]
+      });
+
+      rows = rows.concat(result.rows);
+
+      if (result.rows.length < 100) break;
+
+      offset += 100;
+
+    }
+
+    if (!rows.length) {
+
+      $("cakeList").innerHTML =
+        '<div class="empty">هنوز کیکی ثبت نشده است.</div>';
+
+      return;
+    }
+
+    $("cakeList").innerHTML = rows.map(row => `
+
+      <article class="cake-item">
+
+        <img
+          class="cake-thumb"
+          src="${escapeHTML(getCakeImageUrl(row.image_id))}"
+          alt="${escapeHTML(row.cake_name)}"
+          loading="lazy"
+        >
+
+        <div class="cake-info">
+
+          <h3>${escapeHTML(row.cake_name)}</h3>
+
+          <p>${escapeHTML(row.description || "بدون توضیحات")}</p>
+
+        </div>
+
+        <div class="actions">
+
+          <button class="success"
+            data-cake-edit="${escapeHTML(row.$id)}">
+            ویرایش
+          </button>
+
+          <button class="danger"
+            data-cake-delete="${escapeHTML(row.$id)}">
+            حذف
+          </button>
+
+        </div>
+
+      </article>
+
+    `).join("");
+
+  } catch (error) {
+
+    console.error(error);
+
+    $("cakeList").innerHTML =
+      '<div class="empty">دریافت کیک‌ها ناموفق بود. شناسه جدول، ستون‌ها و مجوز Read را بررسی کن.</div>';
+
+  }
+
+}
+
+
+function resetCakeForm() {
+
+  editingCakeId = null;
+  oldCakeImageId = null;
+
+  $("cakeForm").reset();
+
+  $("cakeFormTitle").textContent = "افزودن کیک جدید";
+  $("saveCakeButton").textContent = "ثبت کیک";
+
+  $("cancelCakeButton").classList.add("hidden");
+  $("imagePreview").classList.add("hidden");
+
+  if (previewObjectUrl) {
+
+    URL.revokeObjectURL(previewObjectUrl);
+    previewObjectUrl = null;
+
+  }
+
+}
+
+
+$("cakeImage").addEventListener("change", function () {
+
+  const file = this.files && this.files[0];
+
+  if (previewObjectUrl) {
+
+    URL.revokeObjectURL(previewObjectUrl);
+    previewObjectUrl = null;
+
+  }
+
+  if (!file) {
+
+    $("imagePreview").classList.add("hidden");
+    return;
+
+  }
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+
+    alert("فقط عکس JPG، PNG یا WEBP انتخاب کن.");
+
+    this.value = "";
+
+    return;
+
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+
+    alert("حجم عکس باید کمتر از ۱۰ مگابایت باشد.");
+
+    this.value = "";
+
+    return;
+
+  }
+
+  previewObjectUrl = URL.createObjectURL(file);
+
+  $("previewImage").src = previewObjectUrl;
+  $("imagePreview").classList.remove("hidden");
+
+});
+
+
+$("cakeForm").addEventListener("submit", async e => {
+
+  e.preventDefault();
+
+  if (!isCurrentAdmin()) {
+
+    showMessage(
+      "cakeMessage",
+      "دسترسی مدیر تأیید نشده است."
+    );
+
+    return;
+  }
+
+  const cakeName = $("newCakeName").value.trim();
+  const description = $("newCakeDescription").value.trim();
+  const imageFile = $("cakeImage").files[0];
+
+  if (!cakeName) {
+
+    showMessage("cakeMessage", "نام کیک را وارد کن.");
+
+    return;
+
+  }
+
+  if (!editingCakeId && !imageFile) {
+
+    showMessage(
+      "cakeMessage",
+      "برای ثبت کیک جدید، ابتدا عکس آن را انتخاب کن."
+    );
+
+    return;
+
+  }
+
+  if (imageFile && !["image/jpeg", "image/png", "image/webp"].includes(imageFile.type)) {
+
+    showMessage(
+      "cakeMessage",
+      "فرمت عکس باید JPG، PNG یا WEBP باشد."
+    );
+
+    return;
+
+  }
+
+  if (imageFile && imageFile.size > 10 * 1024 * 1024) {
+
+    showMessage(
+      "cakeMessage",
+      "حجم عکس باید کمتر از ۱۰ مگابایت باشد."
+    );
+
+    return;
+
+  }
+
+  const button = $("saveCakeButton");
+
+  button.disabled = true;
+  button.textContent = "در حال ذخیره...";
+
+  hideMessage("cakeMessage");
+
+  let uploadedId = null;
+
+  try {
+
+    let imageId = oldCakeImageId;
+
+    if (imageFile) {
+
+      const file = await storage.createFile({
+        bucketId: CAKE_BUCKET_ID,
+        fileId: Appwrite.ID.unique(),
+        file: imageFile,
+        permissions: [
+          Appwrite.Permission.read(Appwrite.Role.any()),
+          Appwrite.Permission.update(Appwrite.Role.user(currentUser.$id)),
+          Appwrite.Permission.delete(Appwrite.Role.user(currentUser.$id))
+        ]
+      });
+
+      uploadedId = file.$id;
+      imageId = file.$id;
+
+    }
+
+    const data = {
+      cake_name: cakeName,
+      description,
+      image_id: imageId
+    };
+
+    if (editingCakeId) {
+
+      await tablesDB.updateRow({
+        databaseId: DATABASE_ID,
+        tableId: CAKES_TABLE_ID,
+        rowId: editingCakeId,
+        data
+      });
+
+      if (imageFile && oldCakeImageId && oldCakeImageId !== imageId) {
+
+        try {
+
+          await storage.deleteFile({
+            bucketId: CAKE_BUCKET_ID,
+            fileId: oldCakeImageId
+          });
+
+        } catch (error) {
+
+          console.warn(error);
+
+        }
+
+      }
+
+      showMessage(
+        "cakeMessage",
+        "اطلاعات کیک با موفقیت ویرایش شد.",
+        "info"
+      );
+
+    } else {
+
+      await tablesDB.createRow({
+        databaseId: DATABASE_ID,
+        tableId: CAKES_TABLE_ID,
+        rowId: Appwrite.ID.unique(),
+        data,
+        permissions: [
+          Appwrite.Permission.read(Appwrite.Role.any()),
+          Appwrite.Permission.update(Appwrite.Role.user(currentUser.$id)),
+          Appwrite.Permission.delete(Appwrite.Role.user(currentUser.$id))
+        ]
+      });
+
+      showMessage(
+        "cakeMessage",
+        "کیک جدید با موفقیت ثبت شد.",
+        "info"
+      );
+
+    }
+
+    resetCakeForm();
+
+    await loadCakes();
+
+  } catch (error) {
+
+    console.error(error);
+
+    if (uploadedId) {
+
+      try {
+
+        await storage.deleteFile({
+          bucketId: CAKE_BUCKET_ID,
+          fileId: uploadedId
+        });
+
+      } catch (_) {}
+
+    }
+
+    showMessage(
+      "cakeMessage",
+      "ذخیره کیک انجام نشد. مجوزهای Create در جدول و Bucket و تنظیم File Security را بررسی کن."
+    );
+
+  } finally {
+
+    button.disabled = false;
+
+    button.textContent = editingCakeId
+      ? "ذخیره تغییرات"
+      : "ثبت کیک";
+
+  }
+
+});
+
+
+$("cakeList").addEventListener("click", async e => {
+
+  const edit = e.target.closest("[data-cake-edit]");
+  const del = e.target.closest("[data-cake-delete]");
+
+  if (edit) {
+
+    try {
+
+      const row = await tablesDB.getRow({
+        databaseId: DATABASE_ID,
+        tableId: CAKES_TABLE_ID,
+        rowId: edit.dataset.cakeEdit
+      });
+
+      editingCakeId = row.$id;
+      oldCakeImageId = row.image_id;
+
+      $("newCakeName").value = row.cake_name || "";
+      $("newCakeDescription").value = row.description || "";
+      $("cakeImage").value = "";
+
+      $("cakeFormTitle").textContent = "ویرایش کیک";
+      $("saveCakeButton").textContent = "ذخیره تغییرات";
+
+      $("cancelCakeButton").classList.remove("hidden");
+
+      $("imagePreview").classList.remove("hidden");
+      $("previewImage").src = getCakeImageUrl(row.image_id);
+
+      $("cakeFormTitle").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+    } catch (error) {
+
+      console.error(error);
+      alert("دریافت اطلاعات این کیک ناموفق بود.");
+
+    }
+
+  }
+
+  if (del && confirm("آیا از حذف این کیک و عکس آن مطمئن هستی؟")) {
+
+    try {
+
+      const row = await tablesDB.getRow({
+        databaseId: DATABASE_ID,
+        tableId: CAKES_TABLE_ID,
+        rowId: del.dataset.cakeDelete
+      });
+
+      await tablesDB.deleteRow({
+        databaseId: DATABASE_ID,
+        tableId: CAKES_TABLE_ID,
+        rowId: del.dataset.cakeDelete
+      });
+
+      try {
+
+        await storage.deleteFile({
+          bucketId: CAKE_BUCKET_ID,
+          fileId: row.image_id
+        });
+
+      } catch (error) {
+
+        console.warn(error);
+
+        alert("اطلاعات کیک حذف شد، اما عکس آن حذف نشد.");
+
+      }
+
+      await loadCakes();
+
+    } catch (error) {
+
+      console.error(error);
+
+      alert("حذف کیک انجام نشد. مجوز Delete جدول و Bucket را بررسی کن.");
+
+    }
+
+  }
+
+});
+
+
+$("cancelCakeButton").addEventListener("click", resetCakeForm);
+$("refreshCakesButton").addEventListener("click", loadCakes);
+
+
+/* =========================================
+   صندوق گفت‌وگوها
+   تمام ارتباط‌ها از طریق Function
+========================================= */
+
+async function refreshInbox(quiet = false) {
+
+  if (!isCurrentAdmin() || inboxRequestRunning) return;
+
+  inboxRequestRunning = true;
+
+  try {
+
+    const results = await Promise.all([
+
+      callChatFunction("adminConversations"),
+
+      callChatFunction("adminUnreadCount")
+
+    ]);
+
+    const conversations = results[0].conversations || [];
+    const unreadTotal = Number(results[1].unreadCount || 0);
+
+    $("unreadBadge").textContent = String(unreadTotal);
+
+    $("unreadBadge").classList.toggle(
+      "hidden",
+      unreadTotal === 0
+    );
+
+    if (!conversations.length) {
+
+      $("conversationList").innerHTML =
+        '<div class="empty">هنوز گفت‌وگویی ثبت نشده است.</div>';
+
+      selectedConversationId = null;
+      selectedConversation = null;
+
+      $("chatBox").innerHTML =
+        '<div class="empty">هنوز گفت‌وگویی ثبت نشده است.</div>';
+
+      return;
+
+    }
+
+    $("conversationList").innerHTML = conversations.map(c => `
+
+      <button
+        class="conversation-row ${selectedConversationId === c.$id ? "active" : ""}"
+        data-conversation="${escapeHTML(c.$id)}"
+      >
+
+        <strong>${escapeHTML(c.customer_name || "مشتری")}</strong>
+
+        <small>
+          ${escapeHTML(c.customer_phone || "بدون شماره")}
+          ·
+          ${escapeHTML(c.ticket_code || "بدون کد")}
+          <br>
+          ${escapeHTML(c.status || "باز")}
+        </small>
+
+      </button>
+
+    `).join("");
+
+    if (selectedConversationId) {
+
+      const stillThere = conversations.find(
+        c => c.$id === selectedConversationId
+      );
+
+      if (stillThere) {
+
+        selectedConversation = stillThere;
+
+        await loadConversationMessages(
+          selectedConversationId,
+          true
+        );
+
+      } else {
+
+        selectedConversationId = null;
+        selectedConversation = null;
+
+        $("chatBox").innerHTML =
+          '<div class="empty">این گفت‌وگو دیگر در دسترس نیست.</div>';
+
+      }
+
+    }
+
+  } catch (error) {
+
+    console.error("Inbox error:", error);
+
+    if (!quiet) {
+
+      showMessage(
+        "inboxMessage",
+        "دریافت گفت‌وگوها ناموفق بود: " + error.message
+      );
+
+    }
+
+  } finally {
+
+    inboxRequestRunning = false;
+
+  }
+
+}
+
+
+/* =========================================
+   دریافت پیام‌های یک گفت‌وگو
+========================================= */
+
+async function loadConversationMessages(conversationId, quiet = false) {
+
+  try {
+
+    const previousDraft = $("replyText")
+      ? $("replyText").value
+      : "";
+
+    const result = await callChatFunction(
+      "adminMessages",
+      {
+        conversationId
+      }
+    );
+
+    selectedConversation = result.conversation;
+
+    const rows = result.messages || [];
+
+    $("chatBox").innerHTML = `
+
+      <div class="chat-head">
+
+        <strong>
+          ${escapeHTML(selectedConversation?.customer_name || "مشتری")}
+        </strong>
+
+        <p>
+          شماره:
+          ${escapeHTML(selectedConversation?.customer_phone || "—")}
+          |
+          کد پیگیری:
+          ${escapeHTML(selectedConversation?.ticket_code || "—")}
+        </p>
+
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+
+        ${
+          rows.length
+          ? rows.map(m => `
+
+            <div class="chat-bubble ${m.sender === "admin" ? "admin" : "customer"}">
+
+              ${escapeHTML(m.message)}
+
+              <small>
+                ${m.sender === "admin" ? "پاسخ مدیر" : "پیام مشتری"}
+                ·
+                ${formatDate(m.$createdAt)}
+              </small>
+
+            </div>
+
+          `).join("")
+          : '<div class="empty">هنوز پیامی در این گفت‌وگو ثبت نشده است.</div>'
+        }
+
+      </div>
+
+      <form class="reply-form" id="replyForm">
+
+        <textarea
+          id="replyText"
+          maxlength="2000"
+          placeholder="پاسخ خود را بنویس..."
+          required
+        ></textarea>
+
+        <button type="submit" class="primary" id="sendReplyButton">
+          ارسال پاسخ
+        </button>
+
+      </form>
+
+    `;
+
+    $("replyText").value = previousDraft;
+
+    $("chatMessages").scrollTop =
+      $("chatMessages").scrollHeight;
+
+    $("replyForm").addEventListener(
+      "submit",
+      sendAdminReply
+    );
+
+  } catch (error) {
+
+    console.error(error);
+
+    if (!quiet) {
+
+      $("chatBox").innerHTML = `
+        <div class="empty">
+          دریافت پیام‌ها ناموفق بود:
+          ${escapeHTML(error.message)}
+        </div>
+      `;
+
+    }
+
+  }
+
+}
+
+
+/* =========================================
+   ارسال پاسخ مدیر
+========================================= */
+
+async function sendAdminReply(e) {
+
+  e.preventDefault();
+
+  if (!isCurrentAdmin() || !selectedConversation) return;
+
+  const textValue = $("replyText").value.trim();
+
+  if (!textValue) return;
+
+  const button = $("sendReplyButton");
+
+  button.disabled = true;
+  button.textContent = "در حال ارسال...";
+
+  try {
+
+    await callChatFunction(
+      "adminReply",
+      {
+        conversationId: selectedConversation.$id,
+        message: textValue
+      }
+    );
+
+    await loadConversationMessages(
+      selectedConversation.$id,
+      true
+    );
+
+    await refreshInbox(true);
+
+  } catch (error) {
+
+    console.error(error);
+
+    showMessage(
+      "inboxMessage",
+      "ارسال پاسخ انجام نشد: " + error.message
+    );
+
+  } finally {
+
+    const currentButton = $("sendReplyButton");
+
+    if (currentButton) {
+
+      currentButton.disabled = false;
+      currentButton.textContent = "ارسال پاسخ";
+
+    }
+
+  }
+
+}
+
+
+/* =========================================
+   انتخاب گفت‌وگو
+========================================= */
+
+$("conversationList").addEventListener("click", async e => {
+
+  const button = e.target.closest("[data-conversation]");
+
+  if (!button) return;
+
+  selectedConversationId = button.dataset.conversation;
+
+  selectedConversation = null;
+
+  $("chatBox").innerHTML =
+    '<div class="empty">در حال دریافت پیام‌ها...</div>';
+
+  await refreshInbox(true);
+
+  if (selectedConversationId) {
+
+    await loadConversationMessages(
+      selectedConversationId
+    );
+
+  }
+
+});
+
+
+/* =========================================
+   به‌روزرسانی خودکار
+========================================= */
+
+$("refreshInboxButton").addEventListener(
+  "click",
+  () => refreshInbox()
+);
+
+
+function startInboxPolling() {
+
+  if (inboxPoller) {
+
+    clearInterval(inboxPoller);
+
+  }
+
+  inboxPoller = setInterval(
+    () => refreshInbox(true),
+    15000
+  );
+
+}
+
+
+/* =========================================
+   خروج مدیر
+========================================= */
+
+$("logoutButton").addEventListener("click", async () => {
+
+  if (inboxPoller) {
+
+    clearInterval(inboxPoller);
+    inboxPoller = null;
+
+  }
+
+  try {
+
+    await account.deleteSession({
+      sessionId: "current"
+    });
+
+  } catch (error) {
+
+    console.error(error);
+
+  }
+
+  currentUser = null;
+
+  selectedConversationId = null;
+  selectedConversation = null;
+
+  $("adminPanel").classList.add("hidden");
+  $("loginPanel").classList.remove("hidden");
+
+  $("loginForm").reset();
+
+});
+
+
+/* =========================================
+   شروع برنامه
+========================================= */
+
 checkAdmin();
+
 </script>
+
 </body>
 </html>

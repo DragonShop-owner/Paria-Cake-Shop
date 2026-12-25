@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جزئیات کیک | کیک خانگی پریا</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#a77b45;--gold2:#c6a16c;--ink:#594333;--muted:#8b7b6c;--cream:#fffdf9;--line:#eee4d7}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Vazirmatn',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+.header{background:#fff;padding:20px 8%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{color:var(--gold);font-size:22px;font-weight:800}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:#5d5045;text-decoration:none;font-size:14px;transition:.25s}nav a:hover{color:var(--gold)}
+.page{max-width:1050px;margin:55px auto;padding:0 22px}
+.back{display:inline-block;color:var(--gold);text-decoration:none;font-size:14px;font-weight:600;margin-bottom:22px}
+.detail-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:38px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:25px;padding:25px;box-shadow:0 15px 45px rgba(100,75,45,.07)}
+.photo-wrap{background:linear-gradient(145deg,#fbf5eb,#fff);border-radius:19px;min-height:350px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.photo-wrap img{width:100%;height:430px;object-fit:contain;display:none}
+.photo-placeholder{padding:35px;text-align:center;color:#a09283;line-height:2}
+.eyebrow{color:var(--gold);font-size:13px;letter-spacing:1px;margin-bottom:12px}
+h1{font-size:34px;line-height:1.6;color:var(--ink);margin-bottom:15px}
+.description{font-size:15px;line-height:2.4;color:var(--muted);white-space:pre-wrap}
+.price-hint{margin-top:22px;padding:15px 17px;border-radius:13px;background:#faf4ea;color:#826b51;font-size:13px;line-height:2}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.order-btn,.prices-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:30px;text-decoration:none;font-family:inherit;font-size:14px;font-weight:700;transition:.25s}
+.order-btn{background:linear-gradient(135deg,#c6a16c,#a77b45);color:#fff;box-shadow:0 8px 20px rgba(167,123,69,.2)}
+.order-btn:hover{transform:translateY(-2px);box-shadow:0 11px 24px rgba(167,123,69,.27)}
+.prices-btn{border:1px solid var(--gold2);color:var(--gold)}.prices-btn:hover{background:#fbf5eb}
+.status{background:#fff;border:1px solid var(--line);border-radius:18px;padding:35px 20px;text-align:center;color:var(--muted);line-height:2}
+footer{text-align:center;padding:25px 15px;color:#a09283;font-size:12px;border-top:1px solid var(--line);margin-top:65px}
+@media(max-width:700px){.header{justify-content:center;text-align:center}nav{justify-content:center;gap:15px}.page{margin:30px auto}.detail-card{grid-template-columns:1fr;gap:23px;padding:15px}.photo-wrap{min-height:250px}.photo-wrap img{height:300px}h1{font-size:27px}.detail-info{padding:5px 7px 12px}.actions{flex-direction:column}.order-btn,.prices-btn{width:100%}}
+</style>
+</head>
+<body>
+<header class="header">
+    <div class="logo">کیک خانگی پریا 🍰</div>
+    <nav>
+        <a href="index.html">خانه</a>
+        <a href="index.html#cakes">کیک‌ها</a>
+        <a href="prices.html">قیمت کیک‌ها</a>
+        <a href="index.html#contact">تماس با ما</a>
+    </nav>
+</header>
+
+<main class="page">
+    <a class="back" href="index.html#cakes">← بازگشت به فهرست کیک‌ها</a>
+    <div id="detailStatus" class="status">در حال دریافت اطلاعات کیک...</div>
+    <article id="cakeDetail" class="detail-card" hidden>
+        <div class="photo-wrap">
+            <img id="cakeImage" alt="">
+            <div id="photoPlaceholder" class="photo-placeholder">🍰<br>تصویر کیک در دسترس نیست.</div>
+        </div>
+        <div class="detail-info">
+            <div class="eyebrow">تازه، خانگی و آماده سفارش</div>
+            <h1 id="cakeName">نام کیک</h1>
+            <p id="cakeDescription" class="description"></p>
+            <div class="price-hint">برای مشاهده قیمت‌ها و اطلاع از قیمت نهایی این کیک، صفحه قیمت کیک‌ها را ببینید یا با ما در ارتباط باشید.</div>
+            <div class="actions">
+                <a id="orderButton" class="order-btn" href="#" target="_blank" rel="noopener noreferrer">سفارش این کیک در واتساپ</a>
+                <a class="prices-btn" href="prices.html">مشاهده قیمت کیک‌ها</a>
+            </div>
+        </div>
+    </article>
+</main>
+
+<footer>تمامی حقوق برای کیک خانگی پریا محفوظ است.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+<script>
+const APPWRITE_ENDPOINT = "https://nyc.cloud.appwrite.io/v1";
+const PROJECT_ID = "6b2e41d7002c29ebda59";
+const DATABASE_ID = "6b2e41ee0003d0aa8c7c";
+const CAKES_TABLE_ID = "cakes";
+const CAKE_BUCKET_ID = "cake_images";
+const WHATSAPP_NUMBER = "989176655089";
+
+const client = new Appwrite.Client().setEndpoint(APPWRITE_ENDPOINT).setProject(PROJECT_ID);
+const tablesDB = new Appwrite.TablesDB(client);
+const storage = new Appwrite.Storage(client);
+
+const statusBox = document.getElementById("detailStatus");
+const detailCard = document.getElementById("cakeDetail");
+const cakeImage = document.getElementById("cakeImage");
+const photoPlaceholder = document.getElementById("photoPlaceholder");
+
+function showError(message) {
+    statusBox.textContent = message;
+    statusBox.hidden = false;
+    detailCard.hidden = true;
+}
+
+async function loadCakeDetails() {
+    const cakeId = new URLSearchParams(window.location.search).get("id");
+    if (!cakeId) {
+        showError("شناسه این کیک پیدا نشد. لطفاً از صفحه اصلی دوباره انتخاب کنید.");
+        return;
+    }
+
+    try {
+        const cake = await tablesDB.getRow({
+            databaseId: DATABASE_ID,
+            tableId: CAKES_TABLE_ID,
+            rowId: cakeId
+        });
+
+        document.title = (cake.cake_name || "جزئیات کیک") + " | کیک خانگی پریا";
+        document.getElementById("cakeName").textContent = cake.cake_name || "کیک خانگی";
+        document.getElementById("cakeDescription").textContent = cake.description || "این کیک با عشق و مواد تازه آماده می‌شود. برای ثبت سفارش با ما در ارتباط باشید.";
+
+        const message = "سلام، برای سفارش «" + (cake.cake_name || "کیک") + "» از سایت کیک خانگی پریا پیام می‌دهم.";
+        document.getElementById("orderButton").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+
+        if (cake.image_id) {
+            cakeImage.onload = function() {
+                cakeImage.style.display = "block";
+                photoPlaceholder.style.display = "none";
+            };
+            cakeImage.onerror = function() {
+                cakeImage.style.display = "none";
+                photoPlaceholder.style.display = "block";
+            };
+            cakeImage.src = storage.getFileView({ bucketId: CAKE_BUCKET_ID, fileId: cake.image_id });
+            cakeImage.alt = cake.cake_name || "تصویر کیک";
+        }
+
+        statusBox.hidden = true;
+        detailCard.hidden = false;
+    } catch (error) {
+        console.error("Appwrite cake detail error:", error);
+        showError("دریافت اطلاعات این کیک با مشکل روبه‌رو شد. لطفاً دوباره تلاش کنید.");
+    }
+}
+
+loadCakeDetails();
+</script>
+</body>
+</html>
