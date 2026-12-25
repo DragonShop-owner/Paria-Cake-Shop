@@ -202,26 +202,27 @@ button:disabled{
 
 .chat{
     border:1px solid var(--border);
-    border-radius:16px;
+    border-radius:14px;
     overflow:hidden;
     background:#fffdf9;
 }
 
 .chat-head{
-    padding:13px 15px;
+    padding:14px;
     background:#fffaf1;
     border-bottom:1px solid var(--border);
     font-size:13px;
     line-height:1.9;
 }
 
-/* بخش پیام‌ها: ارتفاع متناسب با تعداد پیام‌ها */
+/* بخش پیام ها */
 
 .messages{
-    padding:12px;
+    padding:10px 12px;
     display:flex;
     flex-direction:column;
-    gap:9px;
+    align-items:stretch;
+    gap:8px;
 
     height:auto;
     min-height:0;
@@ -231,10 +232,9 @@ button:disabled{
     overflow-x:hidden;
 
     background:#fffdf9;
-    scroll-behavior:smooth;
 }
 
-/* نوار اسکرول */
+/* اسکرول */
 
 .messages::-webkit-scrollbar{
     width:5px;
@@ -245,22 +245,22 @@ button:disabled{
     border-radius:10px;
 }
 
-/* حباب پیام‌ها */
+/* حباب پیام */
 
 .bubble{
-    max-width:85%;
+    display:block;
     width:fit-content;
+    max-width:85%;
 
-    padding:9px 13px;
-    border-radius:13px;
+    padding:7px 12px;
+
+    border-radius:12px;
 
     font-size:13px;
-    line-height:1.9;
+    line-height:1.7;
 
     white-space:pre-wrap;
     overflow-wrap:anywhere;
-
-    animation:messageAppear .2s ease;
 }
 
 .bubble.mine{
@@ -275,27 +275,19 @@ button:disabled{
     border-bottom-right-radius:4px;
 }
 
+/* اطلاعات زیر پیام */
+
 .bubble small{
     display:block;
     color:var(--muted);
     font-size:10px;
-    margin-top:3px;
-    padding-top:3px;
-    border-top:1px solid rgba(120,100,70,.10);
+    line-height:1.5;
+
+    margin-top:2px;
+    padding-top:2px;
 }
 
-@keyframes messageAppear{
-    from{
-        opacity:0;
-        transform:translateY(5px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-/* فرم ارسال پیام */
+/* ارسال پیام */
 
 .reply{
     padding:12px;
@@ -307,7 +299,7 @@ button:disabled{
 }
 
 .reply textarea{
-    min-height:52px;
+    min-height:55px;
     max-height:130px;
     flex:1;
     resize:vertical;
@@ -315,7 +307,7 @@ button:disabled{
 
 .reply button{
     min-width:105px;
-    height:52px;
+    height:55px;
 }
 
 footer{
@@ -416,6 +408,7 @@ footer{
 
     <div class="topbar">
         <h2>گفت‌وگوی شما</h2>
+
         <button class="secondary" id="changeButton" type="button">
             خروج از گفت‌وگو
         </button>
@@ -442,7 +435,12 @@ footer{
 
         <form class="reply" id="messageForm">
 
-            <textarea id="messageText" maxlength="2000" required placeholder="پیام یا جزئیات سفارش خود را بنویس..."></textarea>
+            <textarea
+                id="messageText"
+                maxlength="2000"
+                required
+                placeholder="پیام یا جزئیات سفارش خود را بنویس..."
+            ></textarea>
 
             <button class="primary" id="sendButton" type="submit">
                 ارسال پیام
