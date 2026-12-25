@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>کیک خانگی پریا | سفارش آنلاین کیک</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="logo">کیک خانگی پریا 🍰</div>
+
+    <nav>
+        <a href="#home">خانه</a>
+        <a href="#cakes">کیک‌ها</a>
+        <a href="prices.html">قیمت کیک‌ها</a>
+        <a href="#contact">تماس با ما</a>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span>طعم شیرین لحظه‌های خاص</span>
+
+        <h1>شیرینی لحظه‌هایت را به ما بسپار!</h1>
+
+        <p>
+            انواع کیک خانگی تازه با بهترین کیفیت
+            و طراحی دلخواه شما
+        </p>
+
+        <a href="#cakes" class="main-btn">
+            مشاهده کیک‌ها
+        </a>
+    </div>
+</section>
+
+<!-- Cakes -->
+<section class="products" id="cakes">
+
+    <h2>محبوب‌ترین کیک‌ها</h2>
+
+    <p class="subtitle">
+        خوشمزه، تازه و آماده برای لحظه‌های خاص شما
+    </p>
+
+    <!-- کیک‌ها از Appwrite دریافت می‌شوند -->
+    <div class="product-grid" id="productGrid">
+        <p class="products-loading" id="cakesStatus">
+            در حال دریافت کیک‌ها...
+        </p>
+    </div>
+
+</section>
+
+<!-- Contact -->
+<section class="contact-section" id="contact">
+
+    <div class="contact-box">
+
+        <div class="contact-icon">🌸</div>
+
+        <h2>ارتباط با کیک خانگی پریا</h2>
+
+        <p class="contact-description">
+            برای سفارش کیک مورد علاقه‌تان و دریافت اطلاعات بیشتر،
+            از طریق راه‌های ارتباطی زیر با ما در ارتباط باشید.
+            با عشق و سلیقه، لحظه‌های شیرین شما را زیباتر می‌کنیم.
+        </p>
+
+        <div class="contact-phone">
+            0917 665 5089
+        </div>
+
+        <div class="contact-buttons">
+
+            <a
+                href="https://wa.me/989176655089"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="whatsapp-btn">
+                سفارش از واتساپ
+            </a>
+
+            <a
+                href="https://rubika.ir/joing/BCCHDHDBD0NICGIIGWLHEHHMJOGPUIAK"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rubika-btn">
+                سفارش از طریق گروه روبیکا
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <h2>کیک خانگی پریا 🍰</h2>
+
+    <p>
+        تهیه‌شده با عشق برای لحظه‌های شیرین شما
+    </p>
+
+    <p>
+        تمام حقوق محفوظ است ©
+    </p>
+</footer>
+
+<!-- Appwrite SDK -->
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+
+<!-- فایل سفارش واتساپ -->
+<script src="script.js"></script>
+
+<script>
+/* تنظیمات Appwrite - مطابق پنل مدیریت */
+const APPWRITE_ENDPOINT = "https://nyc.cloud.appwrite.io/v1";
+const APPWRITE_PROJECT_ID = "6b2e41d7002c29ebda59";
+const APPWRITE_DATABASE_ID = "6b2e41ee0003d0aa8c7c";
+const APPWRITE_CAKES_TABLE_ID = "cakes";
+const APPWRITE_CAKE_BUCKET_ID = "cake_images";
+
+/* اتصال به Appwrite */
+const publicClient = new Appwrite.Client()
+    .setEndpoint(APPWRITE_ENDPOINT)
+    .setProject(APPWRITE_PROJECT_ID);
+
+const publicTablesDB = new Appwrite.TablesDB(publicClient);
+const publicStorage = new Appwrite.Storage(publicClient);
+
+/* جلوگیری از اجرای HTML به‌جای متن */
+function escapeCakeText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+/* ساخت آدرس عکس در Appwrite Storage */
+function getPublicCakeImage(fileId) {
+    return publicStorage.getFileView({
+        bucketId: APPWRITE_CAKE_BUCKET_ID,
+        fileId: fileId
+    });
+}
+
+/* دریافت و نمایش تمام کیک‌های ثبت‌شده */
+async function loadPublicCakes() {
+    const productGrid = document.getElementById("productGrid");
+    const status = document.getElementById("cakesStatus");
+
+    productGrid.innerHTML = '<p class="products-loading">در حال دریافت کیک‌ها...</p>';
+
+    try {
+        let allCakes = [];
+        let offset = 0;
+        const pageSize = 100;
+
+        /* صفحه‌بندی برای دریافت بیش از ۱۰۰ کیک */
+        while (true) {
+            const result = await publicTablesDB.listRows({
+                databaseId: APPWRITE_DATABASE_ID,
+                tableId: APPWRITE_CAKES_TABLE_ID,
+                queries: [
+                    Appwrite.Query.limit(pageSize),
+                    Appwrite.Query.offset(offset),
+                    Appwrite.Query.orderDesc("$createdAt")
+                ]
+            });
+
+            allCakes = allCakes.concat(result.rows);
+
+            if (result.rows.length < pageSize) {
+                break;
+            }
+
+            offset += pageSize;
+        }
+
+        if (allCakes.length === 0) {
+            productGrid.innerHTML = `
+                <p class="products-loading">
+                    هنوز کیکی برای نمایش ثبت نشده است.
+                    به‌زودی کیک‌های خوشمزه ما اینجا قرار می‌گیرند.
+                </p>
+            `;
+            return;
+        }
+
+        productGrid.innerHTML = allCakes.map(function(cake) {
+            const cakeName = escapeCakeText(cake.cake_name);
+            const cakeDescription = escapeCakeText(
+                cake.description || "تازه و خوشمزه، آماده سفارش شما"
+            );
+            const imageUrl = getPublicCakeImage(cake.image_id);
+            const safeImageUrl = escapeCakeText(imageUrl);
+
+            return `
+                <div class="product-card">
+                    <img
+                        src="${safeImageUrl}"
+                        alt="${cakeName}"
+                        loading="lazy"
+                        onerror="this.style.display='none';"
+                    >
+
+                    <h3>${cakeName}</h3>
+
+                    <p>${cakeDescription}</p>
+
+                    <button
+                        type="button"
+                        class="cake-order-button"
+                        data-order-cake="${cakeName}">
+                        سفارش در واتساپ
+                    </button>
+                </div>
+            `;
+        }).join("");
+
+    } catch (error) {
+        console.error("خطا در دریافت کیک‌ها از Appwrite:", error);
+
+        productGrid.innerHTML = `
+            <p class="products-loading">
+                دریافت کیک‌ها با مشکل روبه‌رو شد.
+                لطفاً کمی بعد دوباره تلاش کنید.
+            </p>
+        `;
+    }
+}
+
+/* دکمه سفارش هر کیک */
+document.getElementById("productGrid").addEventListener("click", function(event) {
+    const button = event.target.closest("[data-order-cake]");
+
+    if (!button) {
+        return;
+    }
+
+    const cakeName = button.getAttribute("data-order-cake");
+
+    if (typeof orderProduct === "function") {
+        orderProduct(cakeName);
+    } else {
+        alert("امکان ثبت سفارش در حال حاضر فراهم نیست.");
+    }
+});
+
+/* بارگذاری کیک‌ها هنگام باز شدن صفحه */
+loadPublicCakes();
+</script>
+
+</body>
+</html>
