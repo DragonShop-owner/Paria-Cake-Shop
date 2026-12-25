@@ -855,3 +855,25 @@ button:focus-visible {
 .product-card .cake-details-link:hover .cake-more-link {
     color: #76512d;
 }
+
+/* =====================================
+   دکمه ورود ادمین در منوی بالای سایت
+===================================== */
+
+.admin-nav-link{
+    color:#a77c2d !important;
+    font-weight:800;
+    border:1px solid #c49a45;
+    border-radius:9px;
+    padding:8px 13px !important;
+    transition:all .25s ease;
+    white-space:nowrap;
+}
+
+.admin-nav-link:hover{
+    background:#c49a45;
+    color:#fff !important;
+    box-shadow:0 5px 18px rgba(196,154,69,.2);
+    transform:translateY(-2px);
+}
+

@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -202,39 +202,34 @@ button:disabled{
 
 .chat{
     border:1px solid var(--border);
-    border-radius:16px;
+    border-radius:14px;
     overflow:hidden;
     background:#fffdf9;
 }
 
 .chat-head{
-    padding:13px 15px;
+    padding:14px;
     background:#fffaf1;
     border-bottom:1px solid var(--border);
     font-size:13px;
     line-height:1.9;
 }
 
-/* بخش پیام‌ها: ارتفاع متناسب با تعداد پیام‌ها */
+/* بخش پیام‌ها */
 
 .messages{
-    padding:12px;
+    padding:10px 12px;
     display:flex;
     flex-direction:column;
-    gap:9px;
-
+    align-items:stretch;
+    gap:8px;
     height:auto;
     min-height:0;
     max-height:380px;
-
     overflow-y:auto;
     overflow-x:hidden;
-
     background:#fffdf9;
-    scroll-behavior:smooth;
 }
-
-/* نوار اسکرول */
 
 .messages::-webkit-scrollbar{
     width:5px;
@@ -245,22 +240,17 @@ button:disabled{
     border-radius:10px;
 }
 
-/* حباب پیام‌ها */
+/* حباب پیام */
 
 .bubble{
-    max-width:85%;
+    display:block;
     width:fit-content;
-
-    padding:9px 13px;
-    border-radius:13px;
-
+    max-width:85%;
+    padding:7px 12px;
+    border-radius:12px;
     font-size:13px;
-    line-height:1.9;
-
-    white-space:pre-wrap;
+    line-height:1.6;
     overflow-wrap:anywhere;
-
-    animation:messageAppear .2s ease;
 }
 
 .bubble.mine{
@@ -275,27 +265,27 @@ button:disabled{
     border-bottom-right-radius:4px;
 }
 
+/* متن اصلی پیام */
+
+.bubble-text{
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    margin:0;
+    padding:0;
+}
+
+/* اطلاعات زیر پیام */
+
 .bubble small{
     display:block;
     color:var(--muted);
     font-size:10px;
+    line-height:1.4;
     margin-top:3px;
-    padding-top:3px;
-    border-top:1px solid rgba(120,100,70,.10);
+    padding:0;
 }
 
-@keyframes messageAppear{
-    from{
-        opacity:0;
-        transform:translateY(5px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-/* فرم ارسال پیام */
+/* ارسال پیام */
 
 .reply{
     padding:12px;
@@ -307,7 +297,7 @@ button:disabled{
 }
 
 .reply textarea{
-    min-height:52px;
+    min-height:55px;
     max-height:130px;
     flex:1;
     resize:vertical;
@@ -315,7 +305,7 @@ button:disabled{
 
 .reply button{
     min-width:105px;
-    height:52px;
+    height:55px;
 }
 
 footer{
@@ -416,6 +406,7 @@ footer{
 
     <div class="topbar">
         <h2>گفت‌وگوی شما</h2>
+
         <button class="secondary" id="changeButton" type="button">
             خروج از گفت‌وگو
         </button>
@@ -442,7 +433,12 @@ footer{
 
         <form class="reply" id="messageForm">
 
-            <textarea id="messageText" maxlength="2000" required placeholder="پیام یا جزئیات سفارش خود را بنویس..."></textarea>
+            <textarea
+                id="messageText"
+                maxlength="2000"
+                required
+                placeholder="پیام یا جزئیات سفارش خود را بنویس..."
+            ></textarea>
 
             <button class="primary" id="sendButton" type="submit">
                 ارسال پیام
@@ -698,16 +694,7 @@ async function refreshMessages() {
 
                 const isAdmin = message.sender === "admin";
 
-                return `
-                    <div class="bubble ${isAdmin ? "admin" : "mine"}">
-                        ${escapeHTML(message.message)}
-                        <small>
-                            ${isAdmin ? "پاسخ مدیریت" : "پیام شما"}
-                            ·
-                            ${formatDate(message.$createdAt)}
-                        </small>
-                    </div>
-                `;
+                return `<div class="bubble ${isAdmin ? "admin" : "mine"}"><div class="bubble-text">${escapeHTML(message.message)}</div><small>${isAdmin ? "پاسخ مدیریت" : "پیام شما"} · ${formatDate(message.$createdAt)}</small></div>`;
 
             }).join("");
 
@@ -906,4 +893,3 @@ $("changeButton").addEventListener("click", leaveConversation);
 
 </body>
 </html>
-```
