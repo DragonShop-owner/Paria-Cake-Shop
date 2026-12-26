@@ -88,6 +88,7 @@ nav a:hover {
 }
 
 /* بنر اصلی */
+
 .hero {
     position: relative;
     isolation: isolate;
@@ -218,13 +219,45 @@ nav a:hover {
 }
 
 @keyframes heroFadeUp {
-    from { opacity: 0; transform: translateY(22px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes gentleFloat {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-10px) rotate(8deg); }
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(8deg);
+    }
+}
+
+/* جداکننده تزئینی طلایی پریا */
+
+.cake-divider {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8px 25px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+}
+
+.cake-divider img {
+    width: 100%;
+    max-width: 1100px;
+    height: auto;
+    display: block;
+    object-fit: contain;
 }
 
 /* Products */
@@ -257,7 +290,8 @@ nav a:hover {
     align-items: stretch;
 }
 
-/* Product Cards - طراحی لوکس و ظریف */
+/* Product Cards */
+
 .product-card {
     position: relative;
     display: flex;
@@ -292,6 +326,7 @@ nav a:hover {
 }
 
 /* قاب عکس کیک */
+
 .product-card img {
     width: 100%;
     height: 255px;
@@ -311,6 +346,7 @@ nav a:hover {
 }
 
 /* نام و توضیحات کیک */
+
 .product-card h3 {
     margin: 18px 14px 6px;
     color: #3b3022;
@@ -328,6 +364,7 @@ nav a:hover {
 }
 
 /* دکمه سفارش */
+
 .product-card button {
     align-self: center;
     min-width: 175px;
@@ -361,7 +398,7 @@ nav a:hover {
     text-align: center;
 }
 
-/* Contact Section - طراحی لوکس و هماهنگ با تم سایت */
+/* Contact Section */
 
 .contact-section {
     position: relative;
@@ -540,7 +577,7 @@ nav a:hover {
     transform: translateY(-1px);
 }
 
-/* Footer - طراحی جدید و هماهنگ با تم کرم و طلایی */
+/* Footer */
 
 footer {
     position: relative;
@@ -641,19 +678,55 @@ footer::before {
     font-weight: 700;
 }
 
-/* پایان فوتر */
+/* لینک مشاهده جزئیات هر کیک */
 
-/* Keyboard Focus */
+.product-card .cake-details-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
 
-a:focus-visible,
-button:focus-visible {
-    outline: 3px solid rgba(196, 154, 69, 0.45);
-    outline-offset: 3px;
+.product-card .cake-details-link h3,
+.product-card .cake-details-link p {
+    text-decoration: none;
+}
+
+.product-card .cake-more-link {
+    display: inline-block;
+    margin: 10px 0 15px;
+    color: #a77b45;
+    font-size: 13px;
+    font-weight: 700;
+    transition: color .25s ease;
+}
+
+.product-card .cake-details-link:hover .cake-more-link {
+    color: #76512d;
+}
+
+/* دکمه ورود ادمین */
+
+.admin-nav-link {
+    color: #a77c2d !important;
+    font-weight: 800;
+    border: 1px solid #c49a45;
+    border-radius: 9px;
+    padding: 8px 13px !important;
+    transition: all .25s ease;
+    white-space: nowrap;
+}
+
+.admin-nav-link:hover {
+    background: #c49a45;
+    color: #fff !important;
+    box-shadow: 0 5px 18px rgba(196,154,69,.2);
+    transform: translateY(-2px);
 }
 
 /* Mobile Responsive */
 
 @media (max-width: 768px) {
+
     .header {
         padding: 13px 5%;
         flex-direction: column;
@@ -710,6 +783,10 @@ button:focus-visible {
 
     .hero-note {
         font-size: 11px;
+    }
+
+    .cake-divider {
+        padding: 5px 12px;
     }
 
     .products {
@@ -785,6 +862,7 @@ button:focus-visible {
 /* Tablet */
 
 @media (min-width: 769px) and (max-width: 1024px) {
+
     .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -802,6 +880,7 @@ button:focus-visible {
 /* Small Phones */
 
 @media (max-width: 380px) {
+
     .logo {
         font-size: 19px;
     }
@@ -819,61 +898,16 @@ button:focus-visible {
     }
 }
 
-
 /* کاهش حرکت برای افرادی که انیمیشن کمتر می‌خواهند */
+
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
         scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
 }
-
-
-/* لینک مشاهده جزئیات هر کیک */
-.product-card .cake-details-link {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-}
-
-.product-card .cake-details-link h3,
-.product-card .cake-details-link p {
-    text-decoration: none;
-}
-
-.product-card .cake-more-link {
-    display: inline-block;
-    margin: 10px 0 15px;
-    color: #a77b45;
-    font-size: 13px;
-    font-weight: 700;
-    transition: color .25s ease;
-}
-
-.product-card .cake-details-link:hover .cake-more-link {
-    color: #76512d;
-}
-
-/* =====================================
-   دکمه ورود ادمین در منوی بالای سایت
-===================================== */
-
-.admin-nav-link{
-    color:#a77c2d !important;
-    font-weight:800;
-    border:1px solid #c49a45;
-    border-radius:9px;
-    padding:8px 13px !important;
-    transition:all .25s ease;
-    white-space:nowrap;
-}
-
-.admin-nav-link:hover{
-    background:#c49a45;
-    color:#fff !important;
-    box-shadow:0 5px 18px rgba(196,154,69,.2);
-    transform:translateY(-2px);
-}
-
